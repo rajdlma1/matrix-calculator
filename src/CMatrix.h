@@ -1,0 +1,35 @@
+/**
+ * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
+*/
+#pragma once
+
+#include <memory>
+
+
+class CMatrix {
+
+public:
+    CMatrix();
+
+    virtual ~CMatrix() = 0;
+
+    virtual std::shared_ptr<CMatrix> Tra () = 0;
+
+    virtual std::shared_ptr<CMatrix> Cut () = 0;
+
+    virtual std::shared_ptr<CMatrix> Inv () = 0;
+
+    virtual std::size_t Rank () = 0;
+
+    virtual std::shared_ptr<CMatrix> Gem () = 0;
+
+    virtual std::shared_ptr<CMatrix> Mul (double) = 0;
+
+    virtual std::ostream& Print (std::ostream&) const = 0;
+
+    friend std::ostream& operator << (std::ostream& os, const CMatrix& x){
+        x.Print(os);return os;
+    }
+
+};
+

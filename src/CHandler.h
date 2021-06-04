@@ -1,0 +1,36 @@
+/**
+ * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
+*/
+
+#pragma once
+
+#include <set>
+#include <vector>
+#include <memory>
+#include "CLoader.h"
+#include "CMatrix.h"
+#include "ECommand.h"
+#include "CExpression.h"
+
+
+class CHandler {
+private:
+    CLoader m_loader;
+    std::vector<std::shared_ptr<CMatrix>> m_log;
+    std::set<std::shared_ptr<CMatrix>> m_variables;
+
+public:
+    CHandler() = default;
+
+    bool Handle();                         // controls the run of an application
+
+    void Print (ECommand, bool);              // message to user
+    void Print (std::shared_ptr<CMatrix>);    // print of result
+
+    bool Load ();                       // loading last state of the calculator from the file
+    bool Save ();                       // saving last state of the calculator in the file
+                                        // (in file will be saved data from m_variables )
+    void Info();                        // show info for every command
+};
+
+
