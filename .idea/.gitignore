@@ -42,8 +42,8 @@
 *.app
 
 # IDE
-*.idea
-cmake*
-CMakeLists*
+*.idea*
+*cmake-build-debug*
+*CMakeLists*
 
 # End of https://www.toptal.com/developers/gitignore/api/c++
