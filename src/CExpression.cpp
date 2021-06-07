@@ -2,8 +2,11 @@
  * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
 */
 
+#include <sstream>
 #include "CExpression.h"
 #include "CCalculator.h"
+
+using namespace std;
 
 bool CExpression::Solve() {
     switch (m_operation) {
@@ -41,4 +44,27 @@ bool CExpression::Solve() {
             return false; // insoluble case return false;
     }
 
+}
+
+bool CExpression::ParseExpression(const std::string & line) {
+    size_t posAssign = line.find('=');
+    if (posAssign == string::npos)
+    {
+        if (!ParseLeftSide (line.substr(0, posAssign)))
+        {
+
+        }
+        if (!ParseRightSide(line.substr(posAssign + 1, line.size())))
+        {
+
+        }
+
+
+    } else {
+        if (!ParseRightSide(line)){
+
+        }
+    }
+
+    return false;
 }

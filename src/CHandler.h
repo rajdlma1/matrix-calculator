@@ -31,6 +31,7 @@ public:
     bool Save ();                       // saving last state of the calculator in the file
                                         // (in file will be saved data from m_variables )
     void Info();                        // show info for every command
+    void View();                        // show value of all of Variables or show only selected one
 };
 
 

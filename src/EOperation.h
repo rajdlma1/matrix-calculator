@@ -17,10 +17,6 @@ enum class EOperation  {
     CUT,
     INVER,
     RANK,
-    GEM
+    GEM,
 
-
-//todo nice to have
-    //SHOW_VARIABLES,
-    //SHOW_HISTORY
 };

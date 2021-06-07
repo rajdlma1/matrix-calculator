@@ -9,20 +9,21 @@ using namespace std;
 bool CHandler::Handle() {
     m_loader.GetLine();
     m_loader.ParseCommand();
-    /*todo m_loader.ParseLine();*/
 
-    switch (m_loader.m_command) {
+    switch (m_loader.m_command){
         case ECommand::EXIT:
             return false;
-        case ECommand::LOAD:   //load last state of variable history and history of solved expressions
-            Print(ECommand::LOAD, Load());     // message about loading result
+        case ECommand::LOAD:    //load last state of variable history and history of solved expressions
+            Load();             // message about loading result
             return true;
-        case ECommand::SAVE:   //save variable history and history of solved expressions
-            Print(ECommand::SAVE, Save() );     // message about saving result
+        case ECommand::SAVE:    //save variable history and history of solved expressions
+            Save();     // message about saving result
             return true;
-        case ECommand::INFO:   // show info about every command and description how to execute it
+        case ECommand::INFO:    // show info about every command and description how to execute it
             Info();
             return true;
+        case ECommand::VIEW:
+            View();
         default:                // start evaluation of expression
 
             CExpression expression;
@@ -41,7 +42,6 @@ bool CHandler::Handle() {
             if (expression.m_newVar)
             {
                 m_variables.insert(expression.GetResultMat());
-                expression.m_newVar = false;
             }
 
             Print(expression.GetResultMat());
