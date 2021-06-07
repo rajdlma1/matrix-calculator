@@ -10,6 +10,7 @@ enum class ECommand  {
     SAVE,
     INFO,
     SOLVE,
+    VIEW,
 
 //todo nice to have
     //SHOW_VARIABLES,

@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include <algorithm>
+#include <sstream>
 #include "CLoader.h"
 
 using namespace std;
@@ -14,18 +15,25 @@ void CLoader::GetLine() {
     RemoveExtraSpaces();
 }
 
-void CLoader::ParseLine() {
-    if (m_line == "load")
+void CLoader::ParseCommand() {
+    istringstream iss (m_line);
+    string command;
+    iss >> command;
+
+    if (command == "load" && EndCheck(iss))
         m_command = ECommand::LOAD;
-    else if (m_line == "save")
+    else if (command == "save" && EndCheck(iss) )
         m_command = ECommand::SAVE;
-    else if (m_line == "exit")
+    else if (command == "exit" && EndCheck(iss))
         m_command = ECommand::EXIT;
-    else if (m_line == "info")
+    else if (command == "info" && EndCheck(iss))
         m_command = ECommand::INFO;
+    else if (command == "view" && ReadNameOfVar(iss))
+        m_command = ECommand::VIEW;
     else
         m_command = ECommand::SOLVE;
 }
+
 
 void CLoader::RemoveExtraSpaces() {
     bool inString = false;
@@ -49,4 +57,15 @@ void CLoader::RemoveExtraSpaces() {
         return;
     if (m_line[m_line.size() -1 ] == ' ' ||  m_line[m_line.size() -1 ] == '\t' )
         m_line.erase(m_line.size() - 1);
+}
+
+bool CLoader::EndCheck( std::istringstream & iss) {
+    char c;
+    iss >> c;
+    return iss.eof();
+}
+
+bool CLoader::ReadNameOfVar(istringstream & iss) {
+    iss >> m_varName;
+    return EndCheck(iss);
 }
