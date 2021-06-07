@@ -11,14 +11,7 @@ using namespace std;
 
 void CLoader::GetLine() {
     std::getline(std::cin, m_line, '\n');
-    std::string parsed;
-    auto it = m_line.begin();
-    for (; it != m_line.end(); it++) {
-        if (*it != ' ' && *it != '\t') {
-            parsed.push_back(*it);
-        }
-    }
-    m_line = parsed;
+    RemoveExtraSpaces();
 }
 
 void CLoader::ParseLine() {
@@ -32,4 +25,28 @@ void CLoader::ParseLine() {
         m_command = ECommand::INFO;
     else
         m_command = ECommand::SOLVE;
+}
+
+void CLoader::RemoveExtraSpaces() {
+    bool inString = false;
+    int cnt = 0;
+    auto it = m_line.begin();
+
+    while ( it != m_line.end()){
+        if (*it == ' ' || *it == '\t' )
+            cnt++;
+        else {
+            inString = true;
+            cnt = 0;
+        }
+        if (cnt == 2 || !inString) {
+            m_line.erase(it);
+            cnt--;
+        } else
+            it++;
+    }
+    if (m_line.empty())
+        return;
+    if (m_line[m_line.size() -1 ] == ' ' ||  m_line[m_line.size() -1 ] == '\t' )
+        m_line.erase(m_line.size() - 1);
 }

@@ -8,6 +8,7 @@ using namespace std;
 
 bool CHandler::Handle() {
     m_loader.GetLine();
+    m_loader.ParseCommand();
     m_loader.ParseLine();
 
     switch (m_loader.m_command) {

@@ -8,6 +8,8 @@
 #include "ECommand.h"
 
 class CLoader {
+private:
+    void RemoveExtraSpaces();
 public:
     std::string m_line;  // get set in GetLine
     ECommand m_command; // get set in ParseLine
