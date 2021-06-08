@@ -11,12 +11,12 @@ enum class EOperation  {
     SUB,
     ADD,
     MULTIALPHA,
+    DETERMINANT,
     MULTIMAT,
     TRANS,
     MERGE,
-    CUT,
+    SPLIT,
     INVER,
     RANK,
     GEM,
-
 };

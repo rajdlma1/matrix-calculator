@@ -47,9 +47,6 @@ bool CExpression::Solve() {
 }
 
 bool CExpression::ParseExpression(std::string & line) {
-    // in case of using space in name of Variable,
-    // space will not be used it will be skipped
-    RemoveSpaces(line);
 
     size_t posAssign = line.find('=');
     if (posAssign != string::npos)
@@ -79,13 +76,13 @@ bool CExpression::ParseExpression(std::string & line) {
 bool CExpression::ParseLeftSide(const std::string &leftSide) {
 
     size_t posOfFirstSquarePar = leftSide.find_first_of('[');
-    if (posOfFirstSquarePar == string::npos){
-        m_leftSideVarName = leftSide;
+
+    istringstream iss (leftSide);
+    iss >> m_leftSideVarName;
+    if (posOfFirstSquarePar != string::npos){
+        ParseCoordinates(iss);
     }
-    else {
-        m_leftSideVarName = leftSide.substr(0,posOfFirstSquarePar - 1);
-    }
-    return ParseCoordinates(leftSide.substr(posOfFirstSquarePar)) && !m_leftSideVarName.empty();
+    return EndCheck(iss);
 }
 
 void CExpression::RemoveSpaces(std::string &line) {
@@ -98,14 +95,27 @@ void CExpression::RemoveSpaces(std::string &line) {
 
 }
 
-bool CExpression::ParseCoordinates(const std::string &line) {
-    istringstream iss (line);
+bool CExpression::ParseCoordinates( istringstream &iss) {
     char lpar1,lpar2,rpar1,rpar2;
     iss >> lpar1 >> m_leftSideRow >> rpar1 >> lpar2 >> m_leftSideColumn >> rpar2;
-    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && EndCheck(iss);
+    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']';
 }
 
-bool CExpression::ParseRightSide(const std::string & line) {
+bool CExpression::ParseRightSide(const std::string & rightSide) {
+    bool isOper = false, isMatrix = false, isRightOperand = false;
+
+    if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
+        return true;
+    else
+        return ParseMatrix(rightSide);
+/*
+    if ((isOper = ParseOperation(rightSide)))
+        isRightOperand = ParseOperands(rightSide);
+    if (isRightOperand && isOper)
+        return true;*/
+
+
+
     return false;
 }
 bool CExpression::EndCheck( std::istringstream & iss) {
@@ -113,3 +123,45 @@ char c;
 iss >> c;
 return iss.eof();
 }
+
+bool CExpression::ParseOperation(const std::string &line ) {
+    if (IsOperation (line, " x ", EOperation::MULTIMAT))
+        return true;
+    else if (IsOperation (line, " * ", EOperation::MULTIALPHA))
+        return true;
+    else if (IsOperation (line, " + ", EOperation::ADD))
+        return true;
+    else if (IsOperation (line, " - ", EOperation::SUB))
+        return true;
+    else if (IsOperation(line, " mer ", EOperation::MERGE))
+        return true;
+    else if (IsOperation(line, " spl ", EOperation::SPLIT))
+        return true;
+    else if (IsOperation(line, " inv ", EOperation::INVER))
+        return true;
+    else if (IsOperation(line, " det ", EOperation::DETERMINANT))
+        return true;
+    else if (IsOperation(line, " ran ", EOperation::RANK))
+        return true;
+    else if (IsOperation(line, " gem ", EOperation::GEM))
+        return true;
+    return false;
+
+}
+
+bool CExpression::IsOperation(const std::string & line,const string& operationSymbol,
+                                EOperation eOperation) {
+    size_t pos = line.find(operationSymbol);
+    if (pos == string::npos)
+        return false;
+    m_operation = eOperation;
+    m_posOperationSymbol = pos;
+    return true;
+}
+
+bool CExpression::ParseOperands(std::istringstream && iss) {
+    switch (m_operation)
+        case EOperation:::
+    return EndCheck(iss);
+}
+
