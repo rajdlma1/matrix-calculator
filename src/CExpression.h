@@ -11,6 +11,14 @@
 #pragma once
 
 class CExpression {
+    size_t m_leftSideColumn;
+    size_t m_leftSideRow;
+    std::string m_leftSideVarName;
+    bool ParseLeftSide (const std::string & );
+    bool ParseCoordinates(const std::string &);
+    bool ParseRightSide (const std::string & );
+    void RemoveSpaces (std::string &);
+    bool EndCheck (std::istringstream &);
 
 public:
     double m_multiplicationAlpha;                       // in Case of multiplication read in ParseExpression
@@ -24,7 +32,7 @@ public:
 
     CExpression();
 
-    bool ParseExpression (const std::string &); // checks if the expression is an assigment of a new variable
+    bool ParseExpression ( std::string & line); // checks if the expression is an assigment of a new variable
                                                 // or reassigment of an old one
                                                 // or any of the Matrix operation
                                                 // nice to have:

@@ -28,7 +28,7 @@ bool CHandler::Handle() {
 
             CExpression expression;
 
-            if( !expression.ParseExpression(m_loader.m_line )) // m_line is possible to parse
+            if( !expression.ParseExpression( m_loader.m_line )) // m_line is possible to parse
             {
                 //invalid Operation or invalid input was given
             }

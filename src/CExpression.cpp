@@ -46,25 +46,70 @@ bool CExpression::Solve() {
 
 }
 
-bool CExpression::ParseExpression(const std::string & line) {
+bool CExpression::ParseExpression(std::string & line) {
+    // in case of using space in name of Variable,
+    // space will not be used it will be skipped
+    RemoveSpaces(line);
+
     size_t posAssign = line.find('=');
-    if (posAssign == string::npos)
+    if (posAssign != string::npos)
     {
         if (!ParseLeftSide (line.substr(0, posAssign)))
         {
-
+            // problem with parsing coordinates
+            // or no Variable name on the LeftSide of Assignment
+            return false;
         }
-        if (!ParseRightSide(line.substr(posAssign + 1, line.size())))
+        if (!ParseRightSide(line.substr(posAssign + 1)))
         {
-
+            // failed to parse expression that might be assigned
+            return false;
         }
+        return true;
 
+    }
 
-    } else {
-        if (!ParseRightSide(line)){
-
-        }
+    if (ParseRightSide(line)){
+        // failed parse expression that might be calculated and viewed
     }
 
     return false;
+}
+
+bool CExpression::ParseLeftSide(const std::string &leftSide) {
+
+    size_t posOfFirstSquarePar = leftSide.find_first_of('[');
+    if (posOfFirstSquarePar == string::npos){
+        m_leftSideVarName = leftSide;
+    }
+    else {
+        m_leftSideVarName = leftSide.substr(0,posOfFirstSquarePar - 1);
+    }
+    return ParseCoordinates(leftSide.substr(posOfFirstSquarePar)) && !m_leftSideVarName.empty();
+}
+
+void CExpression::RemoveSpaces(std::string &line) {
+    for (auto it = line.begin(); it != line.end(); it++){
+        if (*it == '\t' || *it ==' '){
+            line.erase(it);
+            it--;
+        }
+    }
+
+}
+
+bool CExpression::ParseCoordinates(const std::string &line) {
+    istringstream iss (line);
+    char lpar1,lpar2,rpar1,rpar2;
+    iss >> lpar1 >> m_leftSideRow >> rpar1 >> lpar2 >> m_leftSideColumn >> rpar2;
+    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && EndCheck(iss);
+}
+
+bool CExpression::ParseRightSide(const std::string & line) {
+    return false;
+}
+bool CExpression::EndCheck( std::istringstream & iss) {
+char c;
+iss >> c;
+return iss.eof();
 }
