@@ -3,10 +3,16 @@
 */
 
 #include "CMatrix.h"
-#include <string>
-#include <vector>
-#include <memory>
+#include "CCalculator.h"
 #include "EOperation.h"
+
+#include <string>
+#include <sstream>
+#include <vector>
+#include <tuple>
+#include <memory>
+#include <map>
+
 
 #pragma once
 
@@ -31,15 +37,18 @@ class CExpression {
     bool ParseCoordinates (std::istringstream&);
 
     bool ParseOperation (const std::string &);
-    bool IsOperation (const std::string &, const std::string&, EOperation);
+    bool IsOperation (const std::string &, EOperation);
 
     bool ParseOperands (std::istringstream &&);
     bool ParseOperand (const std::string &);
 
-    std::string RemoveSpaces (std::string &&);
+    std::string RemoveSpaces (std::string )const ;
     bool EndCheck (std::istringstream &);
 
+
+
 public:
+    static std::map<EOperation,std::string> c_operations;
     double m_multiplicationAlpha;                       // in Case of multiplication read in ParseExpression
     double m_resultNumber;                              // result field for operations with double as return value
     std::vector<std::shared_ptr<CMatrix>> m_operands;   // operands needed for operation is read in this vector

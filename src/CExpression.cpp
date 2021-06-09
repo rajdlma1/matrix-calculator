@@ -2,11 +2,16 @@
  * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
 */
 
-#include <sstream>
+
 #include "CExpression.h"
-#include "CCalculator.h"
+
 
 using namespace std;
+
+const map<EOperation, string> c_operations = {{EOperation::ADD, " + "}, {EOperation::SUB, " - "}, {EOperation::MULTIMAT, " x "}
+                                            ,{EOperation::MULTIALPHA, " * "}, {EOperation::TRANS, " tra "}, {EOperation::INVER, " inv "}
+                                            ,{EOperation::DETERMINANT, " det "}, {EOperation::RANK, " ran "}, {EOperation::GEM, " gem "}
+                                            ,{EOperation::MERGE, " mer "}, {EOperation::SPLIT, " spl "}};
 
 bool CExpression::Solve() {
     switch (m_operation) {
@@ -84,8 +89,8 @@ bool CExpression::ParseLeftSide(const std::string &leftSide) {
     return EndCheck(iss);
 }
 
-string CExpression::RemoveSpaces( std::string && line) {
-    string tmp = move(line);
+string CExpression::RemoveSpaces(std::string line)const {
+    string tmp (move(line));
     tmp.erase(0);
     tmp.pop_back();
     return tmp;
@@ -119,44 +124,44 @@ return iss.eof();
 }
 
 bool CExpression::ParseOperation(const std::string &line ) {
-    if (IsOperation (line, " x ", EOperation::MULTIMAT))
+    if (IsOperation (line, EOperation::MULTIMAT))
         return true;
-    else if (IsOperation (line, " * ", EOperation::MULTIALPHA))
+    else if (IsOperation (line,  EOperation::MULTIALPHA))
         return true;
-    else if (IsOperation (line, " + ", EOperation::ADD))
+    else if (IsOperation (line, EOperation::ADD))
         return true;
-    else if (IsOperation (line, " - ", EOperation::SUB))
+    else if (IsOperation (line,  EOperation::SUB))
         return true;
-    else if (IsOperation(line, " mer ", EOperation::MERGE))
+    else if (IsOperation(line,  EOperation::MERGE))
         return true;
-    else if (IsOperation(line, " spl ", EOperation::SPLIT))
+    else if (IsOperation(line, EOperation::SPLIT))
         return true;
-    else if (IsOperation(line, " inv ", EOperation::INVER))
+    else if (IsOperation(line,EOperation::TRANS))
         return true;
-    else if (IsOperation(line, " det ", EOperation::DETERMINANT))
+    else if (IsOperation(line,  EOperation::INVER))
         return true;
-    else if (IsOperation(line, " ran ", EOperation::RANK))
+    else if (IsOperation(line,  EOperation::DETERMINANT))
         return true;
-    else if (IsOperation(line, " gem ", EOperation::GEM))
+    else if (IsOperation(line,  EOperation::RANK))
+        return true;
+    else if (IsOperation(line,  EOperation::GEM))
         return true;
     return false;
 
 }
 
-bool CExpression::IsOperation(const std::string & line,const string& operationSymbol,
-                                EOperation eOperation) {
-    size_t pos = line.find(operationSymbol);
+bool CExpression::IsOperation(const std::string & line, EOperation eOperation) {
+    size_t pos = line.find(c_operations[eOperation]);
     if (pos == string::npos)
         return false;
     m_operation = eOperation;
-    m_posOperationSymbol = pos;
     return true;
 }
 
 bool CExpression::ParseBinaryOperation(std::istringstream &iss) {
     string firstOperand, secondOperand, operation;
     iss >> firstOperand >> operation >> secondOperand;
-    if (operation != RemoveSpaces(m_operations[m_operation])
+    if (operation != RemoveSpaces(c_operations[m_operation])
         || !ParseOperand(firstOperand) || !ParseOperand (secondOperand) )
         return false;
     return EndCheck(iss);
@@ -165,7 +170,7 @@ bool CExpression::ParseBinaryOperation(std::istringstream &iss) {
 bool CExpression::ParseUnaryOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand ;
-    if (operation != RemoveSpaces(m_operations[m_operation]) || !ParseOperand(firstOperand))
+    if (operation != RemoveSpaces(c_operations[m_operation]) || !ParseOperand(firstOperand))
         return false;
     return EndCheck(iss);
 }
@@ -173,7 +178,7 @@ bool CExpression::ParseUnaryOperation(std::istringstream &iss) {
 bool CExpression::ParseMergeOperation(std::istringstream & iss) {
     string firstOperand, secondOperand, operation;
     iss >>  operation >> firstOperand >> secondOperand;
-    if (operation != RemoveSpaces(m_operations[EOperation::MERGE]) || !ParseOperand(firstOperand)
+    if (operation != RemoveSpaces(c_operations[EOperation::MERGE]) || !ParseOperand(firstOperand)
         || !ParseOperand(secondOperand))
         return false;
     return EndCheck(iss);
@@ -182,7 +187,7 @@ bool CExpression::ParseMergeOperation(std::istringstream & iss) {
 bool CExpression::ParseSplitOperation(std::istringstream & iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand;
-    if (operation != RemoveSpaces(m_operations[EOperation::SPLIT]) || !ParseDimensions(iss)
+    if (operation != RemoveSpaces(c_operations[EOperation::SPLIT]) || !ParseDimensions(iss)
         || !ParseCoordinates(iss))
         return false;
     return EndCheck(iss);
@@ -206,4 +211,5 @@ bool CExpression::ParseOperands(std::istringstream && iss) {
     else
         return false;
 }
+
 
