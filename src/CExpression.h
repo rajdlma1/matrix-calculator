@@ -11,17 +11,32 @@
 #pragma once
 
 class CExpression {
-    size_t m_leftSideColumn;
-    size_t m_leftSideRow;
+    size_t m_lColumn;
+    size_t m_lRow;
+    size_t m_rColumn;
+    size_t m_rRow;
+    size_t m_rFirstCoord;
+    size_t m_rSecondCoord;
     size_t m_posOperationSymbol;
     std::string m_leftSideVarName;
+    bool ParseBinaryOperation (std::istringstream&);
+    bool ParseUnaryOperation (std::istringstream&);
+    bool ParseMergeOperation (std::istringstream&);
+    bool ParseSplitOperation (std::istringstream&);
+
     bool ParseLeftSide (const std::string & );
-    bool ParseCoordinates(std::istringstream &);
     bool ParseRightSide (const std::string & );
+
+    bool ParseDimensions(std::istringstream &);
+    bool ParseCoordinates (std::istringstream&);
+
     bool ParseOperation (const std::string &);
-    bool ParseOperands (std::istringstream &&);
     bool IsOperation (const std::string &, const std::string&, EOperation);
-    void RemoveSpaces (std::string &);
+
+    bool ParseOperands (std::istringstream &&);
+    bool ParseOperand (const std::string &);
+
+    std::string RemoveSpaces (std::string &&);
     bool EndCheck (std::istringstream &);
 
 public:

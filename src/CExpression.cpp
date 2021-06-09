@@ -74,49 +74,43 @@ bool CExpression::ParseExpression(std::string & line) {
 }
 
 bool CExpression::ParseLeftSide(const std::string &leftSide) {
-
     size_t posOfFirstSquarePar = leftSide.find_first_of('[');
 
     istringstream iss (leftSide);
     iss >> m_leftSideVarName;
     if (posOfFirstSquarePar != string::npos){
-        ParseCoordinates(iss);
+        ParseDimensions(iss);
     }
     return EndCheck(iss);
 }
 
-void CExpression::RemoveSpaces(std::string &line) {
-    for (auto it = line.begin(); it != line.end(); it++){
-        if (*it == '\t' || *it ==' '){
-            line.erase(it);
-            it--;
-        }
-    }
-
+string CExpression::RemoveSpaces( std::string && line) {
+    string tmp = move(line);
+    tmp.erase(0);
+    tmp.pop_back();
+    return tmp;
 }
 
-bool CExpression::ParseCoordinates( istringstream &iss) {
+
+bool CExpression::ParseCoordinates(std::istringstream &iss) {
+    char lpar,rpar, sep;
+    iss >> lpar >> m_rFirstCoord >> sep >> m_rSecondCoord >> rpar;
+    return lpar == '(' && rpar == ')' && sep == ',' && iss.good();
+}
+
+
+
+bool CExpression::ParseDimensions(istringstream &iss) {
     char lpar1,lpar2,rpar1,rpar2;
-    iss >> lpar1 >> m_leftSideRow >> rpar1 >> lpar2 >> m_leftSideColumn >> rpar2;
-    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']';
+    iss >> lpar1 >> m_lRow >> rpar1 >> lpar2 >> m_lColumn >> rpar2;
+    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && iss.good();
 }
 
 bool CExpression::ParseRightSide(const std::string & rightSide) {
-    bool isOper = false, isMatrix = false, isRightOperand = false;
-
     if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
         return true;
     else
-        return ParseMatrix(rightSide);
-/*
-    if ((isOper = ParseOperation(rightSide)))
-        isRightOperand = ParseOperands(rightSide);
-    if (isRightOperand && isOper)
-        return true;*/
-
-
-
-    return false;
+        return ParseOperand(rightSide);
 }
 bool CExpression::EndCheck( std::istringstream & iss) {
 char c;
@@ -159,9 +153,57 @@ bool CExpression::IsOperation(const std::string & line,const string& operationSy
     return true;
 }
 
-bool CExpression::ParseOperands(std::istringstream && iss) {
-    switch (m_operation)
-        case EOperation:::
+bool CExpression::ParseBinaryOperation(std::istringstream &iss) {
+    string firstOperand, secondOperand, operation;
+    iss >> firstOperand >> operation >> secondOperand;
+    if (operation != RemoveSpaces(m_operations[m_operation])
+        || !ParseOperand(firstOperand) || !ParseOperand (secondOperand) )
+        return false;
     return EndCheck(iss);
+}
+
+bool CExpression::ParseUnaryOperation(std::istringstream &iss) {
+    string firstOperand, operation;
+    iss >>  operation >> firstOperand ;
+    if (operation != RemoveSpaces(m_operations[m_operation]) || !ParseOperand(firstOperand))
+        return false;
+    return EndCheck(iss);
+}
+
+bool CExpression::ParseMergeOperation(std::istringstream & iss) {
+    string firstOperand, secondOperand, operation;
+    iss >>  operation >> firstOperand >> secondOperand;
+    if (operation != RemoveSpaces(m_operations[EOperation::MERGE]) || !ParseOperand(firstOperand)
+        || !ParseOperand(secondOperand))
+        return false;
+    return EndCheck(iss);
+}
+
+bool CExpression::ParseSplitOperation(std::istringstream & iss) {
+    string firstOperand, operation;
+    iss >>  operation >> firstOperand;
+    if (operation != RemoveSpaces(m_operations[EOperation::SPLIT]) || !ParseDimensions(iss)
+        || !ParseCoordinates(iss))
+        return false;
+    return EndCheck(iss);
+}
+
+
+
+bool CExpression::ParseOperands(std::istringstream && iss) {
+
+    if (    m_operation == EOperation::ADD || m_operation == EOperation::MULTIMAT
+        ||  m_operation == EOperation::SUB || m_operation == EOperation::MULTIALPHA )
+        return ParseBinaryOperation (iss);
+    else if (m_operation == EOperation::TRANS || m_operation == EOperation::INVER
+             ||  m_operation == EOperation::DETERMINANT || m_operation == EOperation::RANK
+             ||  m_operation == EOperation::GEM )
+        return ParseUnaryOperation(iss);
+    else if (m_operation == EOperation::MERGE)
+        return ParseMergeOperation(iss);
+    else if (m_operation == EOperation::SPLIT)
+        return ParseSplitOperation(iss);
+    else
+        return false;
 }
 
