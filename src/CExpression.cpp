@@ -8,7 +8,7 @@
 
 using namespace std;
 
-const map<EOperation, string> c_operations = {{EOperation::ADD, " + "}, {EOperation::SUB, " - "}, {EOperation::MULTIMAT, " x "}
+const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " + "}, {EOperation::SUB, " - "}, {EOperation::MULTIMAT, " x "}
                                             ,{EOperation::MULTIALPHA, " * "}, {EOperation::TRANS, " tra "}, {EOperation::INVER, " inv "}
                                             ,{EOperation::DETERMINANT, " det "}, {EOperation::RANK, " ran "}, {EOperation::GEM, " gem "}
                                             ,{EOperation::MERGE, " mer "}, {EOperation::SPLIT, " spl "}};
@@ -16,18 +16,18 @@ const map<EOperation, string> c_operations = {{EOperation::ADD, " + "}, {EOperat
 bool CExpression::Solve() {
     switch (m_operation) {
         case EOperation::MULTIALPHA:
-            m_resultMat = m_operands[0]->Mul(m_multiplicationAlpha);
+//todo            m_resultMat = m_operands[0]->Mul(m_multiplicationAlpha);
             return true; // case solved return true;
         case EOperation::TRANS:
-            m_resultMat = m_operands[0]->Tra();
+//todo            m_resultMat = m_operands[0]->Tra();
             return true;
 
         case EOperation::RANK:
-            m_resultNumber = m_operands[0]->Rank();
+//todo            m_resultNumber = m_operands[0]->Rank();
             return true;
 
         case EOperation::GEM:
-            m_resultMat = m_operands[0]->Gem();
+//todo            m_resultMat = m_operands[0]->Gem();
             return true;
         /*
         TODO------------
@@ -38,7 +38,7 @@ bool CExpression::Solve() {
         // other operations like addition, subtraction, merging, matrixMultiplication
         // will use static class of CCalculator and it's methods.
         case EOperation::ADD:
-            m_resultMat = CCalculator::Add(m_operands[0], m_operands[1]);
+//todo            m_resultMat = CCalculator::Add(m_operands[0], m_operands[1]);
             return true;
         /*
         TODO------------
@@ -100,7 +100,7 @@ bool CExpression::ParseRightSide(const std::string & rightSide) {
 
 string CExpression::RemoveSpaces(std::string line)const {
     string tmp (move(line));
-    tmp.erase(0);
+    tmp.erase(0,1);
     tmp.pop_back();
     return tmp;
 }
@@ -148,12 +148,13 @@ bool CExpression::ParseOperation(const std::string &line ) {
         return true;
     else if (IsOperation(line,  EOperation::GEM))
         return true;
+    else
     return false;
 
 }
 
 bool CExpression::IsOperation(const std::string & line, EOperation eOperation) {
-    size_t pos = line.find(c_operations.at(eOperation));
+    size_t pos = line.find((c_operations.at(eOperation)));
     if (pos == string::npos)
         return false;
     m_operation = eOperation;
@@ -228,7 +229,7 @@ bool CExpression::ParseOperands(std::istringstream && iss) {
 }
 
 bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, size_t& nColumns, size_t& nNotNull){
-    char firstPar, separator = ',';
+    char firstPar = '\0', separator = ',';
     double currentNumber;
     vector<double> currentCollum;
 

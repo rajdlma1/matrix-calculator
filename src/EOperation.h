@@ -19,4 +19,5 @@ enum class EOperation  {
     INVER,
     RANK,
     GEM,
+    UNKNOWN
 };

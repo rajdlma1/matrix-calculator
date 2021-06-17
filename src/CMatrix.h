@@ -15,9 +15,9 @@ protected:
 public:
     CMatrix(size_t& rows, size_t&cols):m_rows(rows), m_cols(cols){}
 
-    virtual ~CMatrix() = 0;
+    virtual ~CMatrix() = default;
 
-    virtual std::shared_ptr<CMatrix> Tra () = 0;
+    /*virtual std::shared_ptr<CMatrix> Tra () = 0;
 
     virtual std::shared_ptr<CMatrix> Cut () = 0;
 
@@ -33,7 +33,7 @@ public:
 
     friend std::ostream& operator << (std::ostream& os, const CMatrix& x){
         x.Print(os);return os;
-    }
+    }*/
 
 };
 

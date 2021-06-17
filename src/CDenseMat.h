@@ -15,7 +15,7 @@ public:
 
     ~CDenseMat() override = default;
 
-    virtual std::shared_ptr<CMatrix> Tra() override;
+    /*virtual std::shared_ptr<CMatrix> Tra() override;
 
     virtual std::shared_ptr<CMatrix> Cut() override;
 
@@ -27,6 +27,6 @@ public:
 
     virtual std::shared_ptr<CMatrix> Gem() override;
 
-    virtual std::ostream &Print(std::ostream &) const override;
+    virtual std::ostream &Print(std::ostream &) const override;*/
 
 };

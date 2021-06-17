@@ -16,6 +16,8 @@
 
 class CHandler {
 private:
+
+    static const std::string c_info;
     CLoader m_loader;
     std::vector<std::shared_ptr<CMatrix>> m_log;
     std::map<std::string, std::shared_ptr<CMatrix>> m_variables;

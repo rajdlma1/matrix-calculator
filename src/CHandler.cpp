@@ -2,6 +2,7 @@
  * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
 */
 
+#include <iostream>
 #include "CHandler.h"
 #include "CDenseMat.h"
 #include "CSparseMat.h"
@@ -17,16 +18,16 @@ bool CHandler::Handle() {
         case ECommand::EXIT:
             return false;
         case ECommand::LOAD:    //load last state of variable history and history of solved expressions
-            Load();             // message about loading result
+//todo            Load();             // message about loading result
             return true;
         case ECommand::SAVE:    //save variable history and history of solved expressions
-            Save();     // message about saving result
+//todo            Save();     // message about saving result
             return true;
         case ECommand::INFO:    // show info about every command and description how to execute it
             Info();
             return true;
         case ECommand::VIEW:
-            View();
+//todo            View();
             return true;
         default:                // start evaluation of expression
 
@@ -57,7 +58,7 @@ bool CHandler::Handle() {
                 m_variables[expression.m_leftSideVarName] = expression.GetResultMat();
             }
 
-            Print(expression.GetResultMat());
+//todo            Print(expression.GetResultMat());
             return true;
     }
 }
@@ -80,7 +81,7 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
 }
 
  bool CHandler::CreateMat(CExpression& expr, const std::string &str, std::shared_ptr<CMatrix>& matPtr) {
-    size_t nRows, nColumns, nNotNull;
+    size_t nRows=0, nColumns=0, nNotNull=0;
     vector<double> numbers;
     if (!expr.ParseMatrix(str, numbers, nRows, nColumns, nNotNull))
         return false;
@@ -90,4 +91,10 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
     else
         matPtr = make_shared<CSparseMat>(numbers,nRows,nColumns);
     return true;
+}
+//todo better info message
+ const string CHandler::c_info = {"HelloWorld\n LetsGetStartedWithInfo."};
+
+void CHandler::Info() {
+    cout << c_info << endl;
 }
