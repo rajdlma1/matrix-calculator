@@ -9,7 +9,7 @@
 
 class CLoader {
 private:
-    void RemoveExtraSpaces();
+    //void RemoveExtraSpaces();
     bool EndCheck( std::istringstream &);
     bool ReadNameOfVar( std::istringstream &);
 

@@ -56,6 +56,7 @@ bool CExpression::ParseExpression(std::string & line) {
     size_t posAssign = line.find('=');
     if (posAssign != string::npos)
     {
+        m_assign = true;
         if (!ParseLeftSide (line.substr(0, posAssign)))
         {
             // problem with parsing coordinates
@@ -88,6 +89,13 @@ bool CExpression::ParseLeftSide(const std::string &leftSide) {
     }
     return EndCheck(iss);
 }
+bool CExpression::ParseRightSide(const std::string & rightSide) {
+    if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
+        return true;
+    else
+        return ParseMatrix(rightSide);
+    return false; // case when somebody only write his matrix and only want to show it;
+}
 
 string CExpression::RemoveSpaces(std::string line)const {
     string tmp (move(line));
@@ -109,13 +117,6 @@ bool CExpression::ParseDimensions(istringstream &iss) {
     char lpar1,lpar2,rpar1,rpar2;
     iss >> lpar1 >> m_lRow >> rpar1 >> lpar2 >> m_lColumn >> rpar2;
     return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && iss.good();
-}
-
-bool CExpression::ParseRightSide(const std::string & rightSide) {
-    if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
-        return true;
-    else
-        return ParseOperand(rightSide);
 }
 bool CExpression::EndCheck( std::istringstream & iss) {
 char c;
@@ -151,45 +152,49 @@ bool CExpression::ParseOperation(const std::string &line ) {
 }
 
 bool CExpression::IsOperation(const std::string & line, EOperation eOperation) {
-    size_t pos = line.find(c_operations[eOperation]);
+    size_t pos = line.find(c_operations.at(eOperation));
     if (pos == string::npos)
         return false;
     m_operation = eOperation;
     return true;
 }
 
-bool CExpression::ParseBinaryOperation(std::istringstream &iss) {
+bool CExpression::CheckBinaryOperation(std::istringstream &iss) {
     string firstOperand, secondOperand, operation;
     iss >> firstOperand >> operation >> secondOperand;
-    if (operation != RemoveSpaces(c_operations[m_operation])
-        || !ParseOperand(firstOperand) || !ParseOperand (secondOperand) )
+    if (operation != RemoveSpaces(c_operations.at(m_operation)))
         return false;
+    m_operandsString.emplace_back(firstOperand);
+    m_operandsString.emplace_back(secondOperand);
     return EndCheck(iss);
 }
 
-bool CExpression::ParseUnaryOperation(std::istringstream &iss) {
+bool CExpression::CheckUnaryOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand ;
-    if (operation != RemoveSpaces(c_operations[m_operation]) || !ParseOperand(firstOperand))
+    if (operation != RemoveSpaces(c_operations.at(m_operation)))
         return false;
+    m_operandsString.emplace_back(firstOperand);
     return EndCheck(iss);
 }
 
-bool CExpression::ParseMergeOperation(std::istringstream & iss) {
+bool CExpression::CheckMergeOperation(std::istringstream &iss) {
     string firstOperand, secondOperand, operation;
     iss >>  operation >> firstOperand >> secondOperand;
-    if (operation != RemoveSpaces(c_operations[EOperation::MERGE]) || !ParseOperand(firstOperand)
-        || !ParseOperand(secondOperand))
+    if (operation != RemoveSpaces(c_operations.at(m_operation)))
         return false;
+    m_operandsString.emplace_back(firstOperand);
+    m_operandsString.emplace_back(secondOperand);
     return EndCheck(iss);
 }
 
-bool CExpression::ParseSplitOperation(std::istringstream & iss) {
+bool CExpression::CheckSplitOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand;
-    if (operation != RemoveSpaces(c_operations[EOperation::SPLIT]) || !ParseDimensions(iss)
+    if (operation != RemoveSpaces(c_operations.at(m_operation)) || !ParseDimensions(iss)
         || !ParseCoordinates(iss))
         return false;
+    m_operandsString.emplace_back(firstOperand);
     return EndCheck(iss);
 }
 
@@ -199,17 +204,53 @@ bool CExpression::ParseOperands(std::istringstream && iss) {
 
     if (    m_operation == EOperation::ADD || m_operation == EOperation::MULTIMAT
         ||  m_operation == EOperation::SUB || m_operation == EOperation::MULTIALPHA )
-        return ParseBinaryOperation (iss);
+        return CheckBinaryOperation(iss);
     else if (m_operation == EOperation::TRANS || m_operation == EOperation::INVER
              ||  m_operation == EOperation::DETERMINANT || m_operation == EOperation::RANK
              ||  m_operation == EOperation::GEM )
-        return ParseUnaryOperation(iss);
+        return CheckUnaryOperation(iss);
     else if (m_operation == EOperation::MERGE)
-        return ParseMergeOperation(iss);
+        return CheckMergeOperation(iss);
     else if (m_operation == EOperation::SPLIT)
-        return ParseSplitOperation(iss);
+        return CheckSplitOperation(iss);
     else
         return false;
 }
 
+bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, std::size_t& nCollums){
+    char firstPar, separator = ',';
+    double currentNumber;
+    vector<double> currentCollum;
+
+    iss >> firstPar;
+    if (firstPar != '(')
+        return false;
+    while (iss.good() && separator == ',') {
+        iss >> currentNumber >> separator;
+        currentCollum.emplace_back(currentNumber);
+    }
+    if (nCollums == 0)
+        nCollums = currentCollum.size();
+
+    if (separator != ')' || !iss.good() || currentCollum.empty() || currentCollum.size() != nCollums)
+        return false;
+    numbers.insert(numbers.end(), currentCollum.begin(),currentCollum.end());
+    return true;
+}
+
+bool CExpression::ParseMatrix(const string & line, vector<double>&numbers){
+    istringstream iss (line);
+    size_t nCollums=0, nRows=0;
+    char firstPar, separator = ',';
+    iss >> firstPar;
+    if (firstPar != '(' )
+        return false;
+    while (iss.good() && ReadRow(iss, numbers,nCollums) && separator == ',' ) {
+        iss >> separator;
+        nRows++;
+    }
+    return separator == ')' && EndCheck(iss);
+
+
+}
 

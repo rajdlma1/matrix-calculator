@@ -4,9 +4,10 @@
 
 #pragma once
 
-#include <set>
+#include <map>
 #include <vector>
 #include <memory>
+#include <string>
 #include "CLoader.h"
 #include "CMatrix.h"
 #include "ECommand.h"
@@ -17,7 +18,10 @@ class CHandler {
 private:
     CLoader m_loader;
     std::vector<std::shared_ptr<CMatrix>> m_log;
-    std::set<std::shared_ptr<CMatrix>> m_variables;
+    std::map<std::string, std::shared_ptr<CMatrix>> m_variables;
+
+    bool OperandsStringsParsedToMatrices(CExpression&);
+
 
 public:
     CHandler() = default;

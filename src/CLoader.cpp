@@ -34,7 +34,7 @@ void CLoader::ParseCommand() {
         m_command = ECommand::SOLVE;
 }
 
-
+/*
 void CLoader::RemoveExtraSpaces() {
     bool inString = false;
     int cnt = 0;
@@ -57,7 +57,7 @@ void CLoader::RemoveExtraSpaces() {
         return;
     if (m_line[m_line.size() -1 ] == ' ' ||  m_line[m_line.size() -1 ] == '\t' )
         m_line.erase(m_line.size() - 1);
-}
+}*/
 
 bool CLoader::EndCheck( std::istringstream & iss) {
     char c;
