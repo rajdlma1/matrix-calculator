@@ -4,6 +4,7 @@
 
 #include "CHandler.h"
 #include "CDenseMat.h"
+#include "CSparseMat.h"
 
 using namespace std;
 
@@ -85,7 +86,8 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
         return false;
 
     if (nNotNull > (nRows*nColumns)/3)
-        matPtr = make_shared(CDenseMat(numbers,nRows,nColumns);
-
-
+        matPtr = make_shared<CDenseMat>(numbers,nRows,nColumns);
+    else
+        matPtr = make_shared<CSparseMat>(numbers,nRows,nColumns);
+    return true;
 }
