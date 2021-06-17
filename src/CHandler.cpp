@@ -3,6 +3,8 @@
 */
 
 #include "CHandler.h"
+#include "CDenseMat.h"
+
 using namespace std;
 
 
@@ -33,25 +35,25 @@ bool CHandler::Handle() {
             {
                 //invalid Operation or invalid input was given
                 /// msg "Invalid or non-existing function or operation typed, wrong cnt of parameters or bad syntax of expression"
-                return false;
+                return true;
             }
 
             if (!OperandsStringsParsedToMatrices(expression)) {
                 /// msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
-                return false;
+                return true;
             }
             if (!expression.Solve())
             {
                 //something Went wrong with solving of expression
                 /// msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
-                return false;
+                return true;
             }
 
             m_log.emplace_back(expression.GetResultMat());
 
             if (expression.m_assign)
             {
-                m_variables.insert(expression.GetResultMat());
+                m_variables[expression.m_leftSideVarName] = expression.GetResultMat();
             }
 
             Print(expression.GetResultMat());
@@ -60,14 +62,30 @@ bool CHandler::Handle() {
 }
 
 bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
-    size_t i = 0;
     for (const auto& str: expr.m_operandsString){
         auto it = m_variables.find(str);
-        if (it != m_variables.end())
+        if (it != m_variables.end()) {
             expr.m_operands.push_back(it->second);
+        }
         else{
-            expr.ParseMatrix(str)
+            shared_ptr<CMatrix> nowCreated;
+            if (!CreateMat(expr, str, nowCreated))
+                return false;
+            expr.m_operands.emplace_back(move(nowCreated));
         }
     }
+    return true;
+
+}
+
+ bool CHandler::CreateMat(CExpression& expr, const std::string &str, std::shared_ptr<CMatrix>& matPtr) {
+    size_t nRows, nColumns, nNotNull;
+    vector<double> numbers;
+    if (!expr.ParseMatrix(str, numbers, nRows, nColumns, nNotNull))
+        return false;
+
+    if (nNotNull > (nRows*nColumns)/3)
+        matPtr = make_shared(CDenseMat(numbers,nRows,nColumns);
+
 
 }

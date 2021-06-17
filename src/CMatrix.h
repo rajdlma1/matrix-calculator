@@ -8,8 +8,12 @@
 
 class CMatrix {
 
+protected:
+    size_t m_rows;
+    size_t m_cols;
+
 public:
-    CMatrix();
+    CMatrix(size_t& rows, size_t&cols):m_rows(rows), m_cols(cols){}
 
     virtual ~CMatrix() = 0;
 

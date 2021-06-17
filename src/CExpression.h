@@ -23,16 +23,16 @@ class CExpression {
     size_t m_rRow;
     size_t m_rFirstCoord;
     size_t m_rSecondCoord;
-    std::string m_leftSideVarName;
     bool CheckBinaryOperation (std::istringstream&);
     bool CheckUnaryOperation (std::istringstream&);
     bool CheckMergeOperation (std::istringstream&);
     bool CheckSplitOperation (std::istringstream&);
+    bool CheckAssignOperation (std::istringstream&&);
 
     bool ParseLeftSide (const std::string & );
     bool ParseRightSide (const std::string & );
 
-    bool ParseDimensions(std::istringstream &);
+    bool ParseDimensions(std::istringstream &, size_t& , size_t&);
     bool ParseCoordinates (std::istringstream&);
 
     bool ParseOperation (const std::string &);
@@ -40,7 +40,7 @@ class CExpression {
 
     bool ParseOperands (std::istringstream &&);
     std::string RemoveSpaces (std::string )const ;
-    bool ReadRow (std::istringstream& iss, std::vector<double> & numbers, std::size_t& nCollums);
+    bool ReadRow (std::istringstream&, std::vector<double> &, size_t&, size_t&);
 
     bool EndCheck (std::istringstream &);
 
@@ -57,6 +57,7 @@ public:
 
     EOperation m_operation;                             // current Operation
     bool m_assign;                                      // symptom of newVariable was created
+    std::string m_leftSideVarName;
 
     CExpression();
 
@@ -67,7 +68,7 @@ public:
                                                 // also will save this expression into history no matter about countable possibility
     bool Solve ();
 
-    bool ParseMatrix (const std::string &, std::vector<double>&);
+    bool ParseMatrix (const std::string &, std::vector<double>&, size_t&, size_t&, size_t&);
 
     std::shared_ptr<CMatrix> GetResultMat (){
         return m_resultMat;

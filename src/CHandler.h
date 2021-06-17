@@ -21,6 +21,7 @@ private:
     std::map<std::string, std::shared_ptr<CMatrix>> m_variables;
 
     bool OperandsStringsParsedToMatrices(CExpression&);
+    bool CreateMat(CExpression&, const std::string&, std::shared_ptr<CMatrix>&);
 
 
 public:

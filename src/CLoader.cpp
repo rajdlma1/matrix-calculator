@@ -12,7 +12,7 @@ using namespace std;
 
 void CLoader::GetLine() {
     std::getline(std::cin, m_line, '\n');
-    RemoveExtraSpaces();
+    /*RemoveExtraSpaces();*/
 }
 
 void CLoader::ParseCommand() {

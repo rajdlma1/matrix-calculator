@@ -85,16 +85,17 @@ bool CExpression::ParseLeftSide(const std::string &leftSide) {
     istringstream iss (leftSide);
     iss >> m_leftSideVarName;
     if (posOfFirstSquarePar != string::npos){
-        ParseDimensions(iss);
+        ParseDimensions(iss, m_lRow, m_lColumn);
     }
     return EndCheck(iss);
 }
+
 bool CExpression::ParseRightSide(const std::string & rightSide) {
     if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
         return true;
-    else
-        return ParseMatrix(rightSide);
-    return false; // case when somebody only write his matrix and only want to show it;
+    else if (m_assign && CheckAssignOperation(istringstream(rightSide)))
+        return true;
+    return false;
 }
 
 string CExpression::RemoveSpaces(std::string line)const {
@@ -113,9 +114,9 @@ bool CExpression::ParseCoordinates(std::istringstream &iss) {
 
 
 
-bool CExpression::ParseDimensions(istringstream &iss) {
+bool CExpression::ParseDimensions(istringstream &iss, size_t& row, size_t& col) {
     char lpar1,lpar2,rpar1,rpar2;
-    iss >> lpar1 >> m_lRow >> rpar1 >> lpar2 >> m_lColumn >> rpar2;
+    iss >> lpar1 >> row >> rpar1 >> lpar2 >> col >> rpar2;
     return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && iss.good();
 }
 bool CExpression::EndCheck( std::istringstream & iss) {
@@ -191,12 +192,21 @@ bool CExpression::CheckMergeOperation(std::istringstream &iss) {
 bool CExpression::CheckSplitOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand;
-    if (operation != RemoveSpaces(c_operations.at(m_operation)) || !ParseDimensions(iss)
+    if (operation != RemoveSpaces(c_operations.at(m_operation)) || !ParseDimensions(iss, m_rRow, m_rColumn)
         || !ParseCoordinates(iss))
         return false;
     m_operandsString.emplace_back(firstOperand);
     return EndCheck(iss);
 }
+
+
+bool CExpression::CheckAssignOperation(std::istringstream&& iss) {
+    string firstOperand;
+    iss >> firstOperand;
+    m_operandsString.emplace_back(move(firstOperand));
+    return EndCheck(iss);
+}
+
 
 
 
@@ -217,7 +227,7 @@ bool CExpression::ParseOperands(std::istringstream && iss) {
         return false;
 }
 
-bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, std::size_t& nCollums){
+bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, size_t& nColumns, size_t& nNotNull){
     char firstPar, separator = ',';
     double currentNumber;
     vector<double> currentCollum;
@@ -227,25 +237,28 @@ bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, std::siz
         return false;
     while (iss.good() && separator == ',') {
         iss >> currentNumber >> separator;
+        if (currentNumber != 0)
+            nNotNull++;
         currentCollum.emplace_back(currentNumber);
     }
-    if (nCollums == 0)
-        nCollums = currentCollum.size();
+    if (nColumns == 0)
+        nColumns = currentCollum.size();
 
-    if (separator != ')' || !iss.good() || currentCollum.empty() || currentCollum.size() != nCollums)
+    if (separator != ')' || !iss.good() || currentCollum.empty() || currentCollum.size() != nColumns)
         return false;
     numbers.insert(numbers.end(), currentCollum.begin(),currentCollum.end());
     return true;
 }
 
-bool CExpression::ParseMatrix(const string & line, vector<double>&numbers){
+bool CExpression::ParseMatrix(const string & line, vector<double>& numbers,
+                                 size_t& nRows, size_t& nColumns, size_t& nNonNull){
     istringstream iss (line);
-    size_t nCollums=0, nRows=0;
+    nColumns=0, nRows=0;
     char firstPar, separator = ',';
     iss >> firstPar;
     if (firstPar != '(' )
         return false;
-    while (iss.good() && ReadRow(iss, numbers,nCollums) && separator == ',' ) {
+    while (iss.good() && ReadRow(iss, numbers,nColumns, nNonNull) && separator == ',' ) {
         iss >> separator;
         nRows++;
     }

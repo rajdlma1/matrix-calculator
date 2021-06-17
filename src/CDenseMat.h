@@ -11,7 +11,7 @@ class CDenseMat: public CMatrix {
 private:
     std::vector<std::vector<double>> m_matrix; // Matrix represented as 2D ARAY
 public:
-    CDenseMat() : CMatrix() {}
+    CDenseMat(std::vector<double>& numbers,  size_t& rows, size_t& cols);
 
     ~CDenseMat() override = default;
 
@@ -28,4 +28,5 @@ public:
     virtual std::shared_ptr<CMatrix> Gem() override;
 
     virtual std::ostream &Print(std::ostream &) const override;
+
 };

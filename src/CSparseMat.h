@@ -4,13 +4,14 @@
 #pragma once
 
 #include <map>
+#include <vector>
 #include "CMatrix.h"
 
 class CSparseMat: public CMatrix {
 private:
     std::map<std::pair<size_t ,size_t>, double> m_matrix;
 public:
-    CSparseMat(): CMatrix(){}
+    CSparseMat(std::vector<double>& numbers,  size_t& rows, size_t& cols);
 
     ~CSparseMat() override = default;
 
