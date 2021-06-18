@@ -40,9 +40,11 @@ class CExpression {
 
     bool ParseOperands (std::istringstream &&);
     std::string RemoveSpaces (std::string )const ;
-    bool ReadRow (std::istringstream&, std::vector<double> &, size_t&, size_t&);
+    bool ReadRow (std::istringstream&, std::vector<std::vector<double>> &, size_t&);
 
     bool EndCheck (std::istringstream &);
+
+    void Assign();
 
     static const  std::map<EOperation,std::string> c_operations;
 
@@ -69,7 +71,7 @@ public:
                                                 // also will save this expression into history no matter about countable possibility
     bool Solve ();
 
-    bool ParseMatrix (const std::string &, std::vector<double>&, size_t&, size_t&, size_t&);
+    bool ParseMatrix (const std::string &, std::vector<std::vector<double>>&, size_t&);
 
     std::shared_ptr<CMatrix> GetResultMat (){
         return m_resultMat;

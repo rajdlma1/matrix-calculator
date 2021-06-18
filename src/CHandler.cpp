@@ -86,7 +86,7 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
     if (!expr.ParseMatrix(str, numbers, nRows, nColumns, nNotNull))
         return false;
 
-    if (nNotNull > (nRows*nColumns)/3)
+    if (nNotNull >= (nRows*nColumns)/3)
         matPtr = make_shared<CDenseMat>(numbers,nRows,nColumns);
     else
         matPtr = make_shared<CSparseMat>(numbers,nRows,nColumns);

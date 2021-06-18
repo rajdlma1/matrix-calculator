@@ -13,9 +13,11 @@ protected:
     size_t m_cols;
 
 public:
-    CMatrix(size_t& rows, size_t&cols):m_rows(rows), m_cols(cols){}
+    CMatrix(const size_t& rows, const size_t&cols):m_rows(rows), m_cols(cols){}
 
     virtual ~CMatrix() = default;
+
+
 
     /*virtual std::shared_ptr<CMatrix> Tra () = 0;
 

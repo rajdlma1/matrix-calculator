@@ -17,3 +17,10 @@ CDenseMat::CDenseMat(std::vector<double>& numbers,  size_t& rows, size_t& cols):
         iCols++;
     }
 }
+
+CDenseMat::CDenseMat(vector<vector<double>> &numbers)
+:CMatrix(numbers.size(), numbers[0].size())
+{
+    for (auto & row : numbers)
+        m_matrix.emplace_back(row);
+}

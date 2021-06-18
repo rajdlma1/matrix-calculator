@@ -11,7 +11,7 @@ class CSparseMat: public CMatrix {
 private:
     std::map<std::pair<size_t ,size_t>, double> m_matrix;
 public:
-    CSparseMat(std::vector<double>& numbers,  size_t& rows, size_t& cols);
+    CSparseMat(const std::vector<std::vector<double>> &numbers);
 
     ~CSparseMat() override = default;
 

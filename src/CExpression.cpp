@@ -16,7 +16,7 @@ const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " +
 bool CExpression::Solve() {
     switch (m_operation) {
         case EOperation::MULTIALPHA:
-//todo            m_resultMat = m_operands[0]->Mul(m_multiplicationAlpha);
+//            m_resultMat = CCalculatorm_operands[0]->Mul(m_multiplicationAlpha);
             return true; // case solved return true;
         case EOperation::TRANS:
 //todo            m_resultMat = m_operands[0]->Tra();
@@ -34,6 +34,9 @@ bool CExpression::Solve() {
          OTHER POLYMORHIC CALLS USAGE
         TODO------------
         */
+        case EOperation::ASSIGN:
+            Assign();
+            return true;
 
         // other operations like addition, subtraction, merging, matrixMultiplication
         // will use static class of CCalculator and it's methods.
@@ -84,6 +87,7 @@ bool CExpression::ParseLeftSide(const std::string &leftSide) {
 
     istringstream iss (leftSide);
     iss >> m_leftSideVarName;
+    //todo variable name same as command should be a problem ?
     if (posOfFirstSquarePar != string::npos){
         ParseDimensions(iss, m_lRow, m_lColumn);
     }
@@ -148,7 +152,10 @@ bool CExpression::ParseOperation(const std::string &line ) {
         return true;
     else if (IsOperation(line,  EOperation::GEM))
         return true;
-    else
+    else if (m_assign){
+        m_operation = EOperation::ASSIGN;
+        return true;
+    }
     return false;
 
 }
@@ -228,10 +235,10 @@ bool CExpression::ParseOperands(std::istringstream && iss) {
         return false;
 }
 
-bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, size_t& nColumns, size_t& nNotNull){
+bool CExpression::ReadRow(istringstream& iss, vector<vector<double>> & numbers, size_t& nNotNull){
     char firstPar = '\0', separator = ',';
     double currentNumber;
-    vector<double> currentCollum;
+    vector<double> currentRow;
 
     iss >> firstPar;
     if (firstPar != '(')
@@ -240,31 +247,27 @@ bool CExpression::ReadRow(istringstream& iss, vector<double> & numbers, size_t& 
         iss >> currentNumber >> separator;
         if (currentNumber != 0)
             nNotNull++;
-        currentCollum.emplace_back(currentNumber);
+        currentRow.emplace_back(currentNumber);
     }
-    if (nColumns == 0)
-        nColumns = currentCollum.size();
+    numbers.emplace_back(currentRow);
 
-    if (separator != ')' || !iss.good() || currentCollum.empty() || currentCollum.size() != nColumns)
+    if (separator != ')' || !iss.good() || currentRow.empty() || currentRow.size() != numbers[0].size())
         return false;
-    numbers.insert(numbers.end(), currentCollum.begin(),currentCollum.end());
     return true;
 }
 
-bool CExpression::ParseMatrix(const string & line, vector<double>& numbers,
-                                 size_t& nRows, size_t& nColumns, size_t& nNonNull){
+bool CExpression::ParseMatrix(const string & line, vector<vector<double>>& numbers,
+                                 size_t& nNonNull){
     istringstream iss (line);
-    nColumns=0, nRows=0;
     char firstPar, separator = ',';
     iss >> firstPar;
     if (firstPar != '(' )
         return false;
-    while (iss.good() && ReadRow(iss, numbers,nColumns, nNonNull) && separator == ',' ) {
+    while (iss.good() && ReadRow(iss, numbers, nNonNull) && separator == ',' )
         iss >> separator;
-        nRows++;
-    }
     return separator == ')' && EndCheck(iss);
-
-
 }
 
+void CExpression::Assign() {
+        m_resultMat = m_operands[0];
+    }

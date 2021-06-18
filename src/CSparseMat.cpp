@@ -5,14 +5,15 @@
 #include "CSparseMat.h"
 
 using namespace std;
-CSparseMat::CSparseMat(std::vector<double> &numbers, size_t &rows, size_t &cols):CMatrix(rows, cols)
+
+CSparseMat::CSparseMat(const vector<vector<double>> &numbers)
+        :CMatrix(numbers.size(), numbers[0].size())
 {
-    size_t iRows = 0;
-    for(double & number : numbers){
-        for (size_t iCols = 0; iCols < cols; iCols++) {
-            if (number != 0)
-                m_matrix.emplace(make_pair(iRows, iCols), number);
-        }
-        iRows++;
+    size_t iRow = 0;
+    for (auto & row : numbers)
+    {
+        for(size_t iCol = 0; iCol < m_cols; iCol++)
+            if (numbers[iRow][iCol] != 0)
+                m_matrix.emplace(make_pair(iRow, iCol), numbers[iRow][iCol]);
     }
 }
