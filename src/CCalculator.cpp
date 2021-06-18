@@ -55,6 +55,37 @@ bool CCalculator::MatMultiplication(const std::shared_ptr<CMatrix> &lMat, const 
     return true;
 }
 
+bool CCalculator::Transpose(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat) {
+    vector<vector<double>> tmpMat;
+    for (size_t posCol = lMat->getColCount(); posCol > 0; posCol--)
+    {
+        vector<double> lCol = lMat->getICol(posCol-1);
+        tmpMat.emplace_back(lCol);
+    }
+    resMat = CreateMat(tmpMat);
+    return true;
+}
+
+bool CCalculator::Merge(const std::shared_ptr<CMatrix> &lMat, const std::shared_ptr<CMatrix> &rMat, std::shared_ptr<CMatrix> & resMat) {
+    vector<vector<double>> tmpMat;
+    if (lMat->getRowCount() != rMat->getRowCount())
+        return false;
+    for(size_t iRow = 0; iRow < lMat->getRowCount(); iRow++){
+        vector<double> resRow (move(lMat->getIRow(iRow))), rHalfRow (move(rMat->getIRow(iRow)));
+        resRow.insert(resRow.end(),rHalfRow.begin(),rHalfRow.end());
+        tmpMat.emplace_back(move(resRow));
+    }
+    resMat = CreateMat(tmpMat);
+    return true;
+}
+
+bool CCalculator::Cut(const std::shared_ptr<CMatrix> &lMat, const size_t& lCoord,const size_t& rCoord,const size_t& rowDimension,const size_t& colDimension,  std::shared_ptr<CMatrix> &resMat) {
+    size_t rowIdx = PosToIdx(lCoord), colIdx = PosToIdx(rCoord);
+    checkDimension(rowIdx, rowDimension, )
+    for (size_t iRow = PosToIdx(lCoord); iRow < rowDimension; iRow++ )
+        //todo
+}
+
 vector<double> CCalculator::VecAdd(const std::vector<double> &l1, const std::vector<double> &r1) {
     vector<double> ret;
     for(size_t i = 0; i< l1.size(); i++)
@@ -97,4 +128,8 @@ size_t CCalculator::CountNotNullElements(const std::vector<std::vector<double>> 
 
     }
     return counter;
+}
+
+size_t CCalculator::PosToIdx(const size_t &pos) {
+    return pos -1;
 }

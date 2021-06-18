@@ -14,11 +14,12 @@ private:
     static std::shared_ptr<CMatrix> CreateMat(const std::vector<std::vector<double>> &tmpMat);
     static size_t CountNotNullElements(const std::vector<std::vector<double>>& tmpMat);
     static double MatMultiPartialCalculation (const std::vector<double>&, const std::vector<double>&);
+    static size_t PosToIdx (const size_t&);
 public:
 
-    static bool Merge ( const std::shared_ptr<CMatrix>&,const std::shared_ptr<CMatrix>&);
+    static bool Merge ( const std::shared_ptr<CMatrix>&,const std::shared_ptr<CMatrix>&, std::shared_ptr<CMatrix> &);
 
-    static bool Cut ( const std::shared_ptr<CMatrix>&, std::shared_ptr<CMatrix>&);
+    static bool Cut ( const std::shared_ptr<CMatrix>&,const size_t&,const size_t&,const size_t&,const size_t&, std::shared_ptr<CMatrix>&);
 
     static bool Transpose ( const std::shared_ptr<CMatrix>&, std::shared_ptr<CMatrix>&);
 
