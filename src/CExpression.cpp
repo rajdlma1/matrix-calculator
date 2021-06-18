@@ -16,7 +16,7 @@ const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " +
 bool CExpression::Solve() {
     switch (m_operation) {
         case EOperation::MULTIALPHA:
-//            m_resultMat = CCalculatorm_operands[0]->Mul(m_multiplicationAlpha);
+            return CCalculator::(m_)
             return true; // case solved return true;
         case EOperation::TRANS:
 //todo            m_resultMat = m_operands[0]->Tra();
@@ -221,8 +221,10 @@ bool CExpression::CheckAssignOperation(std::istringstream&& iss) {
 bool CExpression::ParseOperands(std::istringstream && iss) {
 
     if (    m_operation == EOperation::ADD || m_operation == EOperation::MULTIMAT
-        ||  m_operation == EOperation::SUB || m_operation == EOperation::MULTIALPHA )
+        ||  m_operation == EOperation::SUB )
         return CheckBinaryOperation(iss);
+    else if (m_operation == EOperation::MULTIALPHA)
+        return CheckAlphaMultiOperation(iss);
     else if (m_operation == EOperation::TRANS || m_operation == EOperation::INVER
              ||  m_operation == EOperation::DETERMINANT || m_operation == EOperation::RANK
              ||  m_operation == EOperation::GEM )

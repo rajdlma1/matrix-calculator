@@ -6,7 +6,7 @@
 using namespace std;
 
 
-CDenseMat::CDenseMat(vector<vector<double>> &numbers)
+CDenseMat::CDenseMat(const vector<vector<double>> &numbers)
 :CMatrix(numbers.size(), numbers[0].size())
 {
     for (auto & row : numbers)
