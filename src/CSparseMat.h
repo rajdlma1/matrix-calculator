@@ -15,6 +15,12 @@ public:
 
     ~CSparseMat() override = default;
 
+
+    virtual double getIRowJColValue(const size_t&, const size_t&)const;
+    virtual std::vector<double> getIRow(const size_t&)const ;
+    virtual std::vector<double> getICol(const size_t&)const ;
+
+
     /*virtual std::shared_ptr<CMatrix> Tra ()override;
 
     virtual std::shared_ptr<CMatrix> Cut ()override;
@@ -28,5 +34,6 @@ public:
     virtual std::shared_ptr<CMatrix> Gem ()override;
 
     virtual std::ostream& Print (std::ostream&) const override;*/
+
 
 };

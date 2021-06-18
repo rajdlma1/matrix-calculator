@@ -15,6 +15,10 @@ public:
 
     ~CDenseMat() override = default;
 
+    double getIRowJColValue(const size_t&, const size_t&)const override ;
+    std::vector<double> getIRow(const size_t&)const override;
+    std::vector<double> getICol(const size_t&)const override;
+
     /*virtual std::shared_ptr<CMatrix> Tra() override;
 
     virtual std::shared_ptr<CMatrix> Cut() override;

@@ -55,6 +55,9 @@ bool CHandler::Handle() {
 
             if (expression.m_assign)
             {
+                auto it = m_variables.find(expression.m_leftSideVarName);
+                if (it != m_variables.end())
+                    m_variables.erase(it);
                 m_variables[expression.m_leftSideVarName] = expression.GetResultMat();
             }
 
@@ -81,15 +84,15 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
 }
 
  bool CHandler::CreateMat(CExpression& expr, const std::string &str, std::shared_ptr<CMatrix>& matPtr) {
-    size_t nRows=0, nColumns=0, nNotNull=0;
-    vector<double> numbers;
-    if (!expr.ParseMatrix(str, numbers, nRows, nColumns, nNotNull))
+    size_t nNotNull = 0;
+    vector<vector<double>> numbers;
+    if (!expr.ParseMatrix(str, numbers, nNotNull))
         return false;
-
-    if (nNotNull >= (nRows*nColumns)/3)
-        matPtr = make_shared<CDenseMat>(numbers,nRows,nColumns);
+        //              nRows              nCols
+    if (nNotNull >= (numbers.size() * numbers[0].size())/3)
+        matPtr = make_shared<CDenseMat>(numbers);
     else
-        matPtr = make_shared<CSparseMat>(numbers,nRows,nColumns);
+        matPtr = make_shared<CSparseMat>(numbers);
     return true;
 }
 //todo better info message

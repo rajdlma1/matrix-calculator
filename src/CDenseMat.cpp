@@ -4,23 +4,26 @@
 
 #include "CDenseMat.h"
 using namespace std;
-CDenseMat::CDenseMat(std::vector<double>& numbers,  size_t& rows, size_t& cols): CMatrix(rows, cols){
-    size_t  iRows = 0, iCols = 0;
-    m_matrix.emplace_back(move(vector<double>()));
-    for(double & number : numbers){
-        if (iCols == cols) {
-            m_matrix.emplace_back(move(vector<double>()));
-            iCols = 0;
-            iRows++;
-        }
-        m_matrix[iRows].push_back(number);
-        iCols++;
-    }
-}
+
 
 CDenseMat::CDenseMat(vector<vector<double>> &numbers)
 :CMatrix(numbers.size(), numbers[0].size())
 {
     for (auto & row : numbers)
         m_matrix.emplace_back(row);
+}
+
+double CDenseMat::getIRowJColValue(const size_t &iRow, const size_t &iCol) const {
+    return m_matrix[iRow][iCol];
+}
+
+std::vector<double> CDenseMat::getIRow(const size_t &iRow) const {
+    return m_matrix[iRow];
+}
+
+std::vector<double> CDenseMat::getICol(const size_t &iCol) const {
+    vector<double>ret;
+    for (const auto & row: m_matrix)
+        ret.push_back(row[iCol]);
+    return ret;
 }
