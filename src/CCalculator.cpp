@@ -135,7 +135,6 @@ size_t CCalculator::CountNotNullElements(const std::vector<std::vector<double>> 
             if (element != 0)
                 counter++;
         }
-
     }
     return counter;
 }

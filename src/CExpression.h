@@ -76,4 +76,8 @@ public:
     std::shared_ptr<CMatrix> GetResultMat (){
         return m_resultMat;
     }
+
+    bool CheckAlphaMultiOperation(std::istringstream &);
+
+    bool ParseAlpha(std::istringstream &&);
 };

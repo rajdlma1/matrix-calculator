@@ -16,38 +16,42 @@ const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " +
 bool CExpression::Solve() {
     switch (m_operation) {
         case EOperation::MULTIALPHA:
-            return CCalculator::(m_)
-            return true; // case solved return true;
+            return CCalculator::AlphaMultiplication(m_operands[0], m_multiplicationAlpha, m_resultMat);
         case EOperation::TRANS:
-//todo            m_resultMat = m_operands[0]->Tra();
-            return true;
-
+            return CCalculator::Transpose(m_operands[0], m_resultMat);
+        case EOperation::ADD:
+            return CCalculator::Add(m_operands[0], m_operands[1], m_resultMat);
+        case EOperation::SUB:
+            return CCalculator::Sub(m_operands[0], m_operands[1], m_resultMat);
+        case EOperation::MULTIMAT:
+            return CCalculator::MatMultiplication(m_operands[0], m_operands[1], m_resultMat);
+        case EOperation::SPLIT:
+            return CCalculator::Cut(m_operands[0] ,  m_rFirstCoord, m_rSecondCoord , m_rRow, m_rColumn, m_resultMat );
+        case EOperation::MERGE:
+            return CCalculator::Merge(m_operands[0], m_operands[1], m_resultMat );
         case EOperation::RANK:
+
 //todo            m_resultNumber = m_operands[0]->Rank();
+
             return true;
 
         case EOperation::GEM:
 //todo            m_resultMat = m_operands[0]->Gem();
             return true;
-        /*
-        TODO------------
-         OTHER POLYMORHIC CALLS USAGE
-        TODO------------
-        */
+        case EOperation::DETERMINANT:
+//todo            m_resultMat = m_operands[0]->Gem();
+            return true;
+        case EOperation::INVER:
+//todo            m_resultMat = m_operands[0]->Gem();
+            return true;
+
         case EOperation::ASSIGN:
             Assign();
             return true;
-
+        case EOperation ::UNKNOWN:
+            return false;
         // other operations like addition, subtraction, merging, matrixMultiplication
         // will use static class of CCalculator and it's methods.
-        case EOperation::ADD:
-//todo            m_resultMat = CCalculator::Add(m_operands[0], m_operands[1]);
-            return true;
-        /*
-        TODO------------
-          OTHER CCALCULATOR METHODS USAGE
-        TODO------------
-        */
         default:
             return false; // insoluble case return false;
     }
@@ -197,6 +201,24 @@ bool CExpression::CheckMergeOperation(std::istringstream &iss) {
     return EndCheck(iss);
 }
 
+bool CExpression::CheckAlphaMultiOperation(istringstream &iss) {
+    string firstOperand, secondOperand, operation;
+    iss >> firstOperand >> operation >> secondOperand;
+    if (operation != RemoveSpaces(c_operations.at(m_operation)))
+        return false;
+
+    if (ParseAlpha(istringstream(firstOperand))){
+        m_operandsString.emplace_back(secondOperand);
+    }
+    else if (ParseAlpha(istringstream(secondOperand))){
+        m_operandsString.emplace_back(firstOperand);
+    }
+    else
+        return false;
+
+}
+
+
 bool CExpression::CheckSplitOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand;
@@ -208,15 +230,14 @@ bool CExpression::CheckSplitOperation(std::istringstream &iss) {
 }
 
 
+
+
 bool CExpression::CheckAssignOperation(std::istringstream&& iss) {
     string firstOperand;
     iss >> firstOperand;
     m_operandsString.emplace_back(move(firstOperand));
     return EndCheck(iss);
 }
-
-
-
 
 bool CExpression::ParseOperands(std::istringstream && iss) {
 
@@ -273,3 +294,10 @@ bool CExpression::ParseMatrix(const string & line, vector<vector<double>>& numbe
 void CExpression::Assign() {
         m_resultMat = m_operands[0];
     }
+
+bool CExpression::ParseAlpha(std::istringstream &&iss) {
+    iss >> m_multiplicationAlpha;
+    if (iss.fail())
+        return false;
+    return EndCheck(iss);
+}
