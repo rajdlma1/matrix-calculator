@@ -33,7 +33,7 @@ class CExpression {
     bool ParseRightSide (const std::string & );
 
     bool ParseDimensions(std::istringstream &, size_t& , size_t&);
-    bool ParseCoordinates (std::istringstream&);
+    bool ParseCoordinates (std::istringstream&, size_t&, size_t&);
 
     bool ParseOperation (const std::string &);
     bool IsOperation (const std::string &, EOperation);

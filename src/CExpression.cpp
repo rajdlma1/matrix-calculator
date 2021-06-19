@@ -36,8 +36,7 @@ bool CExpression::Solve() {
             return true;
 
         case EOperation::GEM:
-//todo            m_resultMat = m_operands[0]->Gem();
-            return true;
+            return CCalculator::Gem(m_operands[0], m_resultMat);
         case EOperation::DETERMINANT:
 //todo            m_resultMat = m_operands[0]->Gem();
             return true;
@@ -80,6 +79,7 @@ bool CExpression::ParseExpression(std::string & line) {
     }
 
     if (ParseRightSide(line)){
+        return true;
         // failed parse expression that might be calculated and viewed
     }
 
@@ -114,18 +114,18 @@ string CExpression::RemoveSpaces(std::string line)const {
 }
 
 
-bool CExpression::ParseCoordinates(std::istringstream &iss) {
+bool CExpression::ParseCoordinates(std::istringstream &iss, size_t& fCoord, size_t& sCoord) {
     char lpar,rpar, sep;
-    iss >> lpar >> m_rFirstCoord >> sep >> m_rSecondCoord >> rpar;
-    return lpar == '(' && rpar == ')' && sep == ',' && iss.good();
+    iss >> lpar >> fCoord >> sep >> sCoord >> rpar;
+    return lpar == '[' && rpar == ']' && sep == ',' && iss.good();
 }
 
 
 
 bool CExpression::ParseDimensions(istringstream &iss, size_t& row, size_t& col) {
-    char lpar1,lpar2,rpar1,rpar2;
-    iss >> lpar1 >> row >> rpar1 >> lpar2 >> col >> rpar2;
-    return lpar1 == lpar2 && lpar1 == '[' && rpar1 == rpar2 && rpar1 == ']' && iss.good();
+    char lPar,rPar, sep;
+    iss >> lPar >> row >> sep >> col >> rPar;
+    return lPar  == '(' && rPar  == ')' && sep == ',' && iss.good();
 }
 bool CExpression::EndCheck( std::istringstream & iss) {
 char c;
@@ -223,7 +223,7 @@ bool CExpression::CheckSplitOperation(std::istringstream &iss) {
     string firstOperand, operation;
     iss >>  operation >> firstOperand;
     if (operation != RemoveSpaces(c_operations.at(m_operation)) || !ParseDimensions(iss, m_rRow, m_rColumn)
-        || !ParseCoordinates(iss))
+        || !ParseCoordinates(iss, m_rFirstCoord, m_rSecondCoord))
         return false;
     m_operandsString.emplace_back(firstOperand);
     return EndCheck(iss);

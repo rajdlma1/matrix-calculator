@@ -57,9 +57,9 @@ bool CCalculator::MatMultiplication(const std::shared_ptr<CMatrix> &lMat, const 
 
 bool CCalculator::Transpose(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat) {
     vector<vector<double>> tmpMat;
-    for (size_t posCol = lMat->getColCount(); posCol > 0; posCol--)
+    for (size_t posCol = 0; posCol < lMat->getColCount(); posCol++)
     {
-        vector<double> lCol = lMat->getICol(posCol-1);
+        vector<double> lCol = lMat->getICol(posCol);
         tmpMat.emplace_back(lCol);
     }
     resMat = CreateMat(tmpMat);
@@ -91,6 +91,28 @@ bool CCalculator::Cut(const std::shared_ptr<CMatrix> &lMat, const size_t& lCoord
         for (size_t iCol = colIdx; iCol < colDimension; iCol++)
             resRow.emplace_back(lMat->getIRowJColValue(iRow,iCol));
         tmpMat.emplace_back(move(resRow));
+    }
+    resMat = CreateMat(tmpMat);
+    return true;
+}
+bool CCalculator::Gem(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat) {
+    vector<vector<double>> tmpMat;
+    double detPartCalculation = 1;
+    CreateTmpMat(lMat, tmpMat);
+
+    for (size_t iRow = 0; iRow<lMat->getRowCount();iRow++){
+        for (size_t downShift = 1; tmpMat[iRow][iRow] == 0 &&
+                                downShift + iRow < lMat->getRowCount(); downShift++ ){
+            swap(tmpMat[iRow], tmpMat[iRow + downShift]);
+            detPartCalculation *=-1;
+        }
+        if (tmpMat[iRow][iRow] == 0)
+            detPartCalculation = 0;
+        else{
+            tmpMat[iRow] = VecMultiplication(tmpMat[iRow], 1/tmpMat[iRow][iRow]);
+            detPartCalculation *= tmpMat[iRow][iRow];
+            NullICol(tmpMat, iRow);
+        }
     }
     resMat = CreateMat(tmpMat);
     return true;
@@ -146,3 +168,19 @@ size_t CCalculator::PosToIdx(const size_t &pos) {
 bool CCalculator::CheckDimension(const size_t & idx, const size_t &nDimension, const size_t &oldDimension) {
     return (oldDimension >= idx + nDimension) && (idx <= oldDimension - 1);
 }
+
+void CCalculator::CreateTmpMat(const std::shared_ptr<CMatrix> &matPtr, std::vector<vector<double>> &tmpMat) {
+    for (size_t iRow = 0; iRow < matPtr->getRowCount(); iRow++)
+        tmpMat.emplace_back(matPtr->getIRow(iRow));
+}
+
+void CCalculator::NullICol(std::vector<std::vector<double>>& tmpMat,const size_t& iRowCol) {
+    for(size_t iRow = 0; iRow < tmpMat.size(); iRow++){
+        if (tmpMat[iRow][iRowCol] == 0 || iRow == iRowCol)
+            continue;
+        double alpha = -1 * tmpMat[iRow][iRowCol];
+        vector<double> subtractedRow = VecMultiplication(tmpMat[iRowCol], alpha);
+        tmpMat[iRow] = VecAdd(tmpMat[iRow], subtractedRow);
+    }
+}
+
