@@ -30,20 +30,13 @@ bool CExpression::Solve() {
         case EOperation::MERGE:
             return CCalculator::Merge(m_operands[0], m_operands[1], m_resultMat );
         case EOperation::RANK:
-
-//todo            m_resultNumber = m_operands[0]->Rank();
-
-            return true;
-
+            return CCalculator::Rank(m_operands[0], m_resultNumber);
         case EOperation::GEM:
-            return CCalculator::Gem(m_operands[0], m_resultMat);
+            return CCalculator::Gem(m_operands[0], m_resultMat, m_resultNumber);
         case EOperation::DETERMINANT:
-//todo            m_resultMat = m_operands[0]->Gem();
-            return true;
+            return CCalculator::Det(m_operands[0],m_resultNumber);
         case EOperation::INVER:
-//todo            m_resultMat = m_operands[0]->Gem();
-            return true;
-
+            return CCalculator::Invert(m_operands[0], m_resultMat);
         case EOperation::ASSIGN:
             Assign();
             return true;

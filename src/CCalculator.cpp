@@ -86,37 +86,56 @@ bool CCalculator::Cut(const std::shared_ptr<CMatrix> &lMat, const size_t& lCoord
         return false;
 
     vector<vector<double>> tmpMat;
-    for (size_t iRow = rowIdx; iRow < rowDimension; iRow++ ) {
+    for (size_t iRow = rowIdx; iRow < rowDimension + rowIdx; iRow++ ) {
         vector<double> resRow;
-        for (size_t iCol = colIdx; iCol < colDimension; iCol++)
+        for (size_t iCol = colIdx; iCol < colDimension+ colIdx; iCol++)
             resRow.emplace_back(lMat->getIRowJColValue(iRow,iCol));
         tmpMat.emplace_back(move(resRow));
     }
     resMat = CreateMat(tmpMat);
     return true;
 }
-bool CCalculator::Gem(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat) {
+bool CCalculator::Gem(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat, double& detResult) {
     vector<vector<double>> tmpMat;
-    double detPartCalculation = 1;
+    double det = 1;
     CreateTmpMat(lMat, tmpMat);
 
     for (size_t iRow = 0; iRow<lMat->getRowCount();iRow++){
         for (size_t downShift = 1; tmpMat[iRow][iRow] == 0 &&
                                 downShift + iRow < lMat->getRowCount(); downShift++ ){
             swap(tmpMat[iRow], tmpMat[iRow + downShift]);
-            detPartCalculation *=-1;
+            det*=-1;
         }
         if (tmpMat[iRow][iRow] == 0)
-            detPartCalculation = 0;
+            det = 0;
         else{
+            det *= tmpMat[iRow][iRow];
             tmpMat[iRow] = VecMultiplication(tmpMat[iRow], 1/tmpMat[iRow][iRow]);
-            detPartCalculation *= tmpMat[iRow][iRow];
             NullICol(tmpMat, iRow);
         }
     }
+    detResult = det;
     resMat = CreateMat(tmpMat);
     return true;
 }
+bool CCalculator::Det(const std::shared_ptr<CMatrix> & lMat, double & detResult) {
+    shared_ptr<CMatrix>tmpMat;
+    return CCalculator::Gem(lMat, tmpMat, detResult);
+}
+
+bool CCalculator::Invert(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<CMatrix> &resMat) {
+    if (lMat->getColCount() != lMat->getRowCount())
+        return false;
+    shared_ptr<CMatrix> eMat = CreateEMat( lMat->getRowCount()), extendedMat, extendedGemedMat;
+    CCalculator::Merge(lMat, eMat, extendedMat);
+    double det = 0;
+    CCalculator::Gem(extendedMat,extendedGemedMat,det);
+    if (det == 0)
+        return false;
+    CCalculator::Cut(extendedGemedMat, 1 ,lMat->getRowCount() + 1,lMat->getRowCount(),lMat->getRowCount(), resMat);
+    return true;
+}
+
 
 vector<double> CCalculator::VecAdd(const std::vector<double> &l1, const std::vector<double> &r1) {
     vector<double> ret;
@@ -183,4 +202,52 @@ void CCalculator::NullICol(std::vector<std::vector<double>>& tmpMat,const size_t
         tmpMat[iRow] = VecAdd(tmpMat[iRow], subtractedRow);
     }
 }
+
+std::shared_ptr<CMatrix> CCalculator::CreateEMat(const size_t &nRow) {
+    vector<vector<double>> tmpMat;
+    for (size_t iRow = 0; iRow < nRow; iRow++){
+        vector<double> curRow;
+        for (size_t iCol = 0; iCol < nRow; iCol++) {
+            if (iCol == iRow)
+                curRow.push_back(1);
+            else
+                curRow.push_back(0);
+        }
+        tmpMat.emplace_back(move(curRow));
+    }
+    return CreateMat(tmpMat);
+}
+
+bool CCalculator::Rank(const std::shared_ptr<CMatrix> &lMat, double & res) {
+    double det;
+    shared_ptr<CMatrix> gemedMat;
+    CCalculator::Gem(lMat,gemedMat,det);
+    if (det != 0 )
+        res = lMat->getRowCount();
+    else
+        res = GetRank(gemedMat);
+    return true;
+
+}
+
+double CCalculator::GetRank(const std::shared_ptr<CMatrix> &mat) {
+    double rank = 0;
+    for (size_t iRow = 0; iRow < mat->getRowCount(); iRow++)
+    {
+        if ( isNullVec(mat->getIRow(iRow)))
+            rank++;
+    }
+    return rank;
+}
+
+bool CCalculator::isNullVec(const std::vector<double> &vec) {
+    for( const auto& element: vec)
+    {
+        if (element != 0)
+            return false;
+    }
+    return true;
+}
+
+
 
