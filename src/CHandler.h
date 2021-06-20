@@ -25,15 +25,15 @@ private:
 
     bool OperandsStringsParsedToMatrices(CExpression&);
     bool CreateMat(CExpression&, const std::string&, std::shared_ptr<CMatrix>&);
-
+    bool ParseMat (std::istringstream&, const std::string&, std::vector<std::vector<double>>& );
 
 public:
     CHandler() = default;
 
     bool Handle();                         // controls the run of an application
 
-    void Print (ECommand, bool);              // message to user
-    void Print (std::shared_ptr<CMatrix>);    // print of result
+    /*void Print (ECommand, bool);              // message to user
+    void Print (std::shared_ptr<CMatrix>);    // print of result*/
 
     void Load ();                       // loading last state of the calculator from the file
     void Save ();                       // saving last state of the calculator in the file

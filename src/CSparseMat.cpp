@@ -9,14 +9,13 @@ using namespace std;
 CSparseMat::CSparseMat(const vector<vector<double>> &numbers)
         :CMatrix(numbers.size(), numbers[0].size())
 {
-    size_t iRow = 0;
-    for (auto & row : numbers)
+
+    for (size_t iRow = 0; iRow < numbers.size();iRow++)
     {
         for(size_t iCol = 0; iCol < m_cols; iCol++) {
             if (numbers[iRow][iCol] != 0)
                 m_matrix.emplace(make_pair(iRow, iCol), numbers[iRow][iCol]);
         }
-        iRow++;
     }
 }
 
@@ -73,9 +72,10 @@ std::ostream &CSparseMat::Print(std::ostream &os) const {
 }
 
 std::fstream &CSparseMat::Write(std::fstream &ofs) const {
-    ofs << "S {" << "(" << m_rows << m_cols << ")";
+    ofs << "S {" << "(" << m_rows << ',' << m_cols << ")";
     for (const auto& element: m_matrix)
         ofs << "[" << element.first.first << "," << element.first.first << "]" << element.second;
     ofs << "}";
     return ofs;
 }
+

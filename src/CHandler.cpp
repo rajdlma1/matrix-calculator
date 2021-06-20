@@ -163,3 +163,36 @@ void CHandler::Save() {
     }
     ofs.close();
 }
+
+void CHandler::Load() {
+    fstream ifs (c_saveFile, ios::in);
+    if (ifs.fail())
+    {
+        cout << c_saveFile << " cannot be opened, load impossible";
+        return;
+    }
+    map<string,shared_ptr<CMatrix>> tmpVariables;
+    string line, varName, matType;
+    while (getline(ifs,line,'\n'))
+    {
+        vector<vector<double>>tmpMat;
+        istringstream iss (line);
+        iss >> matType >> varName;
+        if (!ParseMat(iss, matType, tmpMat)) {
+            cout << c_saveFile << " is broken, load impossible";
+            return;
+        }
+        AddToTmpVariables(tmpVariables, varName, tmpMat);
+    }
+    MergeVariables(tmpVariables);
+}
+
+bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType, std::vector<std::vector<double>> & tmpMat) {
+    if (matType != "D" && matType != "S")
+        return false;
+
+    iss >> lParFirst;
+    if (ParseDMat(iss, tmpMat))
+
+
+}

@@ -24,7 +24,7 @@ clean:
 run: $(TARGET)
 	./$(TARGET)
 
-$(TARGET): $(BUILD_DIR)/main.o $(BUILD_DIR)/CApplication.o $(BUILD_DIR)/CHandler.o $(BUILD_DIR)/CLoader.o $(BUILD_DIR)/CExpression.o #$(BUILD_DIR)/CCalculator.o $(BUILD_DIR)/CDenseMat.o $(BUILD_DIR)/CSparseMat.o $(BUILD_DIR)/CVariableMat.o
+$(TARGET): $(BUILD_DIR)/main.o $(BUILD_DIR)/CApplication.o $(BUILD_DIR)/CHandler.o $(BUILD_DIR)/CLoader.o $(BUILD_DIR)/CExpression.o $(BUILD_DIR)/CCalculator.o $(BUILD_DIR)/CDenseMat.o $(BUILD_DIR)/CSparseMat.o
 	$(CXX) $(CXX_FLAGS) $^ -o $@
 
 
@@ -46,7 +46,6 @@ $(BUILD_DIR)/CHandler.o: src/CHandler.cpp src/CHandler.h src/CLoader.h src/EComm
 $(BUILD_DIR)/CLoader.o: src/CLoader.cpp src/CLoader.h src/ECommand.h
 $(BUILD_DIR)/CMatrix.o: src/CMatrix.cpp src/CMatrix.h
 $(BUILD_DIR)/CSparseMat.o: src/CSparseMat.cpp src/CSparseMat.h src/CMatrix.h
-$(BUILD_DIR)/CVariableMat.o: src/CVariableMat.cpp src/CVariableMat.h src/CMatrix.h
 $(BUILD_DIR)/main.o: src/main.cpp src/CApplication.h src/CHandler.h src/CLoader.h \
  src/ECommand.h src/CMatrix.h src/CExpression.h src/CCalculator.h \
  src/EOperation.h

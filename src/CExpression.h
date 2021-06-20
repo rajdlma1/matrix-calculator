@@ -60,8 +60,8 @@ public:
     bool m_assign;                                      // symptom of newVariable was created
     std::string m_leftSideVarName;
 
-    CExpression(): m_rColumn(0),m_rRow(0),m_rSecondCoord(0), m_rFirstCoord(0), m_resultNumber(0), m_resultMat(
-            nullptr),m_assign(false), m_multiplicationAlpha(0), m_operation(EOperation::UNKNOWN){}
+    CExpression(): m_rColumn(0),m_rRow(0), m_rFirstCoord(0),m_rSecondCoord(0),m_multiplicationAlpha(0), m_resultNumber(0), m_resultMat(
+            nullptr), m_operation(EOperation::UNKNOWN),m_assign(false){}
 
     bool ParseExpression ( std::string & line); // checks if the expression is an assigment of a new variable
                                                 // or reassigment of an old one
