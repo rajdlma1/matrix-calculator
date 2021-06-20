@@ -20,7 +20,6 @@ private:
     static const std::string c_info;
     static const std::string c_saveFile;
     CLoader m_loader;
-    std::vector<std::string> m_log;
     std::map<std::string, std::shared_ptr<CMatrix>> m_variables;
 
     bool OperandsStringsParsedToMatrices(CExpression&);
@@ -33,15 +32,11 @@ public:
     CHandler() = default;
 
     bool Handle();                         // controls the run of an application
-
-    /*void Print (ECommand, bool);              // message to user
-    void Print (std::shared_ptr<CMatrix>);    // print of result*/
-
     void Load ();                       // loading last state of the calculator from the file
     void Save ();                       // saving last state of the calculator in the file
                                         // (in file will be saved data from m_variables )
     void Info()const;                        // show info for every command
-    void View()const;                        // show value of all of Variables or show only selected one
+    void View();                        // show value of all of Variables or show only selected one
     bool EndCheck(std::istringstream &);
 
     bool ParseSMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat,std::shared_ptr<CMatrix>&);
@@ -54,6 +49,7 @@ public:
                            std::shared_ptr<CMatrix>& resMat);
 
     void MergeVariables(std::map<std::string, std::shared_ptr<CMatrix>>& loadedVarialbes);
+    void ViewVar(const std::pair<const std::string, std::shared_ptr<CMatrix>> &mapPair) const;
 };
 
 

@@ -19,11 +19,11 @@ bool CHandler::Handle() {
     switch (m_loader.m_command){
         case ECommand::EXIT:
             return false;
-        case ECommand::LOAD:    //load last state of variable history and history of solved expressions
-            Load();             // message about loading result
+        case ECommand::LOAD:    //load last state of variables and
+            Load();
             return true;
-        case ECommand::SAVE:    //save variable history and history of solved expressions
-            Save();     // message about saving result
+        case ECommand::SAVE:    //save variables and
+            Save();
             return true;
         case ECommand::INFO:    // show info about every command and description how to execute it
             Info();
@@ -38,14 +38,12 @@ bool CHandler::Handle() {
             if( !expression.ParseExpression( m_loader.m_line )) // m_line is possible to parse
             {
                 //invalid Operation or invalid input was given
-                // msg "Invalid or non-existing function or operation typed, wrong cnt of parameters or bad syntax of expression"
                 expression.m_exprFailInfo += "Invalid Expression: cannot be parsed"s;
                 cout << expression.m_exprFailInfo<< endl;;
                 return true;
             }
 
             if (!OperandsStringsParsedToMatrices(expression)) {
-                // msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
                 expression.m_exprFailInfo += "Invalid or non-existing name of variable typed or non-parseble matrix's syntax used in expression.\nInvalid Expression: operand can not be substituted."s;
                 cout << expression.m_exprFailInfo<< endl;;
                 return true;
@@ -58,8 +56,6 @@ bool CHandler::Handle() {
                 cout << expression.m_exprFailInfo << endl;
                 return true;
             }
-
-            m_log.emplace_back(m_loader.m_line);
 
             if (expression.m_assign)
             {
@@ -112,12 +108,21 @@ void CHandler::Info()const  {
     cout << c_info << endl;
 }
 
-void CHandler::View()const {
-    for (const auto &record :m_variables) {
-        cout << record.first << " = ";
-        record.second->Print(cout);
-        cout << endl;
+void CHandler::View() {
+    if (!m_loader.m_varName.empty())
+    {
+        auto it = m_variables.find(m_loader.m_varName);
+        if (it != m_variables.end())
+            ViewVar(*it);
+        else
+            cout << "Unknown Variable"<< endl;
+        m_loader.m_varName.clear();
     }
+    else {
+        for (const auto& record: m_variables)
+            ViewVar(record);
+    }
+    cout << endl;
 }
 
 const string CHandler::c_saveFile = {"savefile.dat"};
@@ -127,7 +132,6 @@ const string CHandler::c_info = {"\tCommands:\n"
                                  "\"save\"\n"
                                  "\"load\"\n"
                                  "\"view\"\n"
-                                 "\"history\"\n"
                                  "\n"
                                  "\tOperations:\n"
                                  "[identifier] = [identifier / matrix] + [identifier / matrix]\n"
@@ -151,7 +155,7 @@ void CHandler::Save() {
 
     if (ofs.fail())
     {
-        cout << c_saveFile << " cannot be opened, save impossible"<< endl;
+        cout << c_saveFile << " cannot be opened, save impossible"<< endl << endl;
         return;
     }
 
@@ -162,13 +166,14 @@ void CHandler::Save() {
         ofs << endl;
     }
     ofs.close();
+    cout << "Saved!" << endl<< endl;
 }
 
 void CHandler::Load() {
     fstream ifs (c_saveFile, ios::in);
     if (ifs.fail())
     {
-        cout << c_saveFile << " cannot be opened, load impossible" << endl;
+        cout << c_saveFile << " cannot be opened, load impossible" << endl<< endl;
         return;
     }
     map<string,shared_ptr<CMatrix>> tmpVariables;
@@ -180,13 +185,15 @@ void CHandler::Load() {
         iss  >> varName >> matType;
         shared_ptr<CMatrix> resMat;
         if (!ParseMat(iss, matType, tmpMat,resMat)) {
-            cout << c_saveFile << " is broken, load impossible"<< endl;
+            cout << c_saveFile << " is broken, load impossible"<< endl<< endl;
             return;
         }
         AddToTmpVariables(tmpVariables, varName,resMat);
     }
     MergeVariables(tmpVariables);
     ifs.close();
+
+    cout << "Loaded!"<< endl<< endl;
 }
 
 bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType, std::vector<std::vector<double>> & tmpMat, shared_ptr<CMatrix>& resMat) {
@@ -302,3 +309,10 @@ void CHandler::MergeVariables(std::map<std::string, std::shared_ptr<CMatrix>>& l
         m_variables.emplace(element);
     }
 }
+
+void CHandler::ViewVar(const std::pair<const std::string, std::shared_ptr<CMatrix>> &mapPair) const {
+    cout << mapPair.first << " = ";
+    mapPair.second->Print(cout);
+    cout << endl;
+}
+

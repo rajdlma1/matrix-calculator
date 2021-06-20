@@ -11,10 +11,6 @@ enum class ECommand  {
     INFO,
     SOLVE,
     VIEW,
-
-//todo nice to have
-    //SHOW_VARIABLES,
-    //SHOW_HISTORY
 };
 
 

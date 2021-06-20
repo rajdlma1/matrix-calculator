@@ -37,6 +37,7 @@ class CExpression {
     bool IsOperation (const std::string &, EOperation);
 
     bool ParseOperands (std::istringstream &&);
+    bool ParseAlpha(std::istringstream &&);
     std::string RemoveSpaces (std::string )const ;
     bool ReadRow (std::istringstream&, std::vector<std::vector<double>> &, size_t&);
 
@@ -78,5 +79,5 @@ public:
 
     bool CheckAlphaMultiOperation(std::istringstream &);
 
-    bool ParseAlpha(std::istringstream &&);
+
 };
