@@ -28,7 +28,7 @@ bool CHandler::Handle() {
             Info();
             return true;
         case ECommand::VIEW:
-//todo            View();
+            View();
             return true;
         default:                // start evaluation of expression
 
@@ -69,8 +69,11 @@ bool CHandler::Handle() {
                 cout << expression.m_leftSideVarName << " ";
             }
             cout << "= ";
-            expression.m_resultMat->Print(cout);
-            cout << endl;
+            if (expression.m_operation == EOperation::RANK || expression.m_operation == EOperation::DETERMINANT)
+                cout << expression.m_resultNumber;
+            else
+                expression.m_resultMat->Print(cout);
+            cout << endl << endl;
             return true;
     }
 }
@@ -104,30 +107,38 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
         matPtr = make_shared<CSparseMat>(numbers);
     return true;
 }
-const string CHandler::c_info = {"Commands:\n "
+const string CHandler::c_info = {"\tCommands:\n"
                                  "\"exit\"\n"
                                  "\"save\"\n"
                                  "\"load\"\n"
-                                 "\"variables\"\n"
+                                 "\"view\"\n"
                                  "\"history\"\n"
                                  "\n"
-                                 "Operations:\n"
+                                 "\tOperations:\n"
                                  "[identifier] = [identifier / matrix] + [identifier / matrix]\n"
                                  "[identifier] = [identifier / matrix] x [identifier / matrix]\n"
                                  "[identifier] = [identifier / matrix] - [identifier / matrix]\n"
                                  "[identifier] = [alpha] * [matrix]\n"
-                                 "Binary functions:\n"
+                                 "\tBinary functions:\n"
                                  "[identifier] = mer [identifier / matrix] [identifier / matrix]\n"
-                                 "Unary functions:\n"
+                                 "\tUnary functions:\n"
                                  "[identifier] = gem [identifier / matrix]\n"
                                  "[identifier] = tra [identifier / matrix]\n"
                                  "[identifier] = inv [identifier / matrix]\n"
                                  "[identifier] = spl [identifier / matrix] (RowDimension,ColDimension) [RowIndex,ColIndex]\n"
-                                 "Unary functions: whitout \"=\"\n"
+                                 "\tUnary functions: whitout \"=\"\n"
                                  "ran [identifier / matrix]\n"
                                  "det [identifier / matrix]\n"
 };
 
-void CHandler::Info() {
+void CHandler::Info()const  {
     cout << c_info << endl;
+}
+
+void CHandler::View()const  {
+    for (const auto& record :m_variables){
+        cout << record.first << " = ";
+        record.second->Print(cout);
+        cout << endl;
+    }
 }

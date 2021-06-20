@@ -57,11 +57,15 @@ double CSparseMat::getIRowJColValue(const size_t& iRow, const size_t& iCol) cons
 std::ostream &CSparseMat::Print(std::ostream &os) const {
     os << "(";
     for (size_t iRow = 0; iRow < m_rows; iRow++) {
+        if (iRow != 0)
+            os << ",";
         os << "(";
         for (size_t iCol = 0; iCol < m_cols; iCol++) {
             if (iCol != 0)
-            os << ", " << getIRowJColValue(iRow, iCol);
+                os << ",";
+            os << getIRowJColValue(iRow, iCol);
         }
+
         os << ")";
     }
     os << ")";

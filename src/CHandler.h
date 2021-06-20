@@ -37,8 +37,8 @@ public:
     bool Load ();                       // loading last state of the calculator from the file
     bool Save ();                       // saving last state of the calculator in the file
                                         // (in file will be saved data from m_variables )
-    void Info();                        // show info for every command
-    void View();                        // show value of all of Variables or show only selected one
+    void Info()const;                        // show info for every command
+    void View()const;                        // show value of all of Variables or show only selected one
 };
 
 

@@ -8,8 +8,8 @@
 
 using namespace std;
 
-const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " + "}, {EOperation::SUB, " - "}, {EOperation::MULTIMAT, " x "}
-                                            ,{EOperation::MULTIALPHA, " * "}, {EOperation::TRANS, "tra "}, {EOperation::INVER, "inv "}
+const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, "+ "}, {EOperation::SUB, "- "}, {EOperation::MULTIMAT, "x "}
+                                            ,{EOperation::MULTIALPHA, "* "}, {EOperation::TRANS, "tra "}, {EOperation::INVER, "inv "}
                                             ,{EOperation::DETERMINANT, "det "}, {EOperation::RANK, "ran "}, {EOperation::GEM, "gem "}
                                             ,{EOperation::MERGE, "mer "}, {EOperation::SPLIT, "spl "}};
 
@@ -64,7 +64,7 @@ bool CExpression::ParseExpression(std::string & line) {
         if (!ParseRightSide(line.substr(posAssign + 1)))
         {
             // failed to parse expression that might be assigned
-            m_exprFailInfo +="Bad Syntax of operation or bad count of given operands or bad type of operands\n"s;
+            m_exprFailInfo +="Bad Syntax of operation or bad count of given operands or bad type of operands were given\n"s;
             return false;
         }
         return true;
@@ -75,7 +75,7 @@ bool CExpression::ParseExpression(std::string & line) {
         return true;
     }
     // failed parse expression that might be calculated and viewed
-    m_exprFailInfo +="Bad Syntax of operation or bad count of given operands or bad type of operands\n"s;
+    m_exprFailInfo +="Unknown Command, Bad Syntax of operation or bad count of given operands or bad type of operands were given\n"s;
     return false;
 }
 
@@ -95,7 +95,6 @@ bool CExpression::ParseRightSide(const std::string & rightSide) {
 
 string CExpression::RemoveSpaces(std::string line)const {
     string tmp (move(line));
-    tmp.erase(0,1);
     tmp.pop_back();
     return tmp;
 }
