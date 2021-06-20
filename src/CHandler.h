@@ -18,6 +18,7 @@ class CHandler {
 private:
 
     static const std::string c_info;
+    static const std::string c_saveFile;
     CLoader m_loader;
     std::vector<std::string> m_log;
     std::map<std::string, std::shared_ptr<CMatrix>> m_variables;
@@ -34,8 +35,8 @@ public:
     void Print (ECommand, bool);              // message to user
     void Print (std::shared_ptr<CMatrix>);    // print of result
 
-    bool Load ();                       // loading last state of the calculator from the file
-    bool Save ();                       // saving last state of the calculator in the file
+    void Load ();                       // loading last state of the calculator from the file
+    void Save ();                       // saving last state of the calculator in the file
                                         // (in file will be saved data from m_variables )
     void Info()const;                        // show info for every command
     void View()const;                        // show value of all of Variables or show only selected one

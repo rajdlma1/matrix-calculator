@@ -45,3 +45,10 @@ std::ostream &CDenseMat::Print(std::ostream &os) const {
     os << ")";
     return os;
 }
+
+fstream &CDenseMat::Write(fstream & ofs) const {
+    ofs << "D {";
+    Print(ofs);
+    ofs << "}";
+    return ofs;
+}

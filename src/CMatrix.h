@@ -6,6 +6,7 @@
 #include <memory>
 #include <vector>
 #include <iostream>
+#include <fstream>
 
 class CMatrix {
 
@@ -26,6 +27,7 @@ public:
     size_t getRowCount()const {return m_rows;}
     size_t getColCount()const {return m_cols;}
     virtual std::ostream& Print(std::ostream&)const = 0;
+    virtual std::fstream& Write (std::fstream&)const = 0;
 
 };
 

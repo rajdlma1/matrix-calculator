@@ -25,4 +25,6 @@ public:
 
     std::ostream& Print(std::ostream &os) const override;
 
+    std::fstream& Write (std::fstream&)const override;
+
 };

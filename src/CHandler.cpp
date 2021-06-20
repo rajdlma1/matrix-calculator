@@ -3,6 +3,7 @@
 */
 
 #include <iostream>
+#include <fstream>
 #include "CHandler.h"
 #include "CDenseMat.h"
 #include "CSparseMat.h"
@@ -22,7 +23,7 @@ bool CHandler::Handle() {
 //todo            Load();             // message about loading result
             return true;
         case ECommand::SAVE:    //save variable history and history of solved expressions
-//todo            Save();     // message about saving result
+            Save();     // message about saving result
             return true;
         case ECommand::INFO:    // show info about every command and description how to execute it
             Info();
@@ -107,6 +108,20 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
         matPtr = make_shared<CSparseMat>(numbers);
     return true;
 }
+void CHandler::Info()const  {
+    cout << c_info << endl;
+}
+
+void CHandler::View()const {
+    for (const auto &record :m_variables) {
+        cout << record.first << " = ";
+        record.second->Print(cout);
+        cout << endl;
+    }
+}
+
+const string CHandler::c_saveFile = {"savefile.dat"};
+
 const string CHandler::c_info = {"\tCommands:\n"
                                  "\"exit\"\n"
                                  "\"save\"\n"
@@ -131,14 +146,20 @@ const string CHandler::c_info = {"\tCommands:\n"
                                  "det [identifier / matrix]\n"
 };
 
-void CHandler::Info()const  {
-    cout << c_info << endl;
-}
+void CHandler::Save() {
+    fstream ofs (c_saveFile, ios::out);
 
-void CHandler::View()const  {
-    for (const auto& record :m_variables){
-        cout << record.first << " = ";
-        record.second->Print(cout);
-        cout << endl;
+    if (ofs.fail())
+    {
+        cout << c_saveFile << " cannot be opened, save impossible";
+        return;
     }
+
+    for (const auto & element: m_variables)
+    {
+        ofs << element.first << ' ';
+        element.second->Write(ofs);
+        ofs << endl;
+    }
+    ofs.close();
 }

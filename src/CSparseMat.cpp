@@ -71,3 +71,11 @@ std::ostream &CSparseMat::Print(std::ostream &os) const {
     os << ")";
     return os;
 }
+
+std::fstream &CSparseMat::Write(std::fstream &ofs) const {
+    ofs << "S {" << "(" << m_rows << m_cols << ")";
+    for (const auto& element: m_matrix)
+        ofs << "[" << element.first.first << "," << element.first.first << "]" << element.second;
+    ofs << "}";
+    return ofs;
+}
