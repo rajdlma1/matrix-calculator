@@ -25,7 +25,9 @@ private:
 
     bool OperandsStringsParsedToMatrices(CExpression&);
     bool CreateMat(CExpression&, const std::string&, std::shared_ptr<CMatrix>&);
-    bool ParseMat (std::istringstream&, const std::string&, std::vector<std::vector<double>>& );
+    bool ParseMat (std::istringstream&, const std::string&, std::vector<std::vector<double>>&, std::shared_ptr<CMatrix>& );
+    bool ParseDMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat,std::shared_ptr<CMatrix>&);
+    bool ReadRow(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat);
 
 public:
     CHandler() = default;
@@ -40,6 +42,18 @@ public:
                                         // (in file will be saved data from m_variables )
     void Info()const;                        // show info for every command
     void View()const;                        // show value of all of Variables or show only selected one
+    bool EndCheck(std::istringstream &);
+
+    bool ParseSMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat,std::shared_ptr<CMatrix>&);
+
+    bool ReadElement(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat);
+
+    void PrepareTmpMat(size_t rowDim, size_t colDim, std::vector<std::vector<double>> &tmpMat);
+
+    void AddToTmpVariables(std::map<std::string,std::shared_ptr<CMatrix>> &tmpVariables, std::string &varName,
+                           std::shared_ptr<CMatrix>& resMat);
+
+    void MergeVariables(std::map<std::string, std::shared_ptr<CMatrix>>& loadedVarialbes);
 };
 
 

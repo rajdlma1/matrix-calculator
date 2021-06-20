@@ -20,7 +20,7 @@ bool CHandler::Handle() {
         case ECommand::EXIT:
             return false;
         case ECommand::LOAD:    //load last state of variable history and history of solved expressions
-//todo            Load();             // message about loading result
+            Load();             // message about loading result
             return true;
         case ECommand::SAVE:    //save variable history and history of solved expressions
             Save();     // message about saving result
@@ -151,7 +151,7 @@ void CHandler::Save() {
 
     if (ofs.fail())
     {
-        cout << c_saveFile << " cannot be opened, save impossible";
+        cout << c_saveFile << " cannot be opened, save impossible"<< endl;
         return;
     }
 
@@ -168,7 +168,7 @@ void CHandler::Load() {
     fstream ifs (c_saveFile, ios::in);
     if (ifs.fail())
     {
-        cout << c_saveFile << " cannot be opened, load impossible";
+        cout << c_saveFile << " cannot be opened, load impossible" << endl;
         return;
     }
     map<string,shared_ptr<CMatrix>> tmpVariables;
@@ -177,22 +177,128 @@ void CHandler::Load() {
     {
         vector<vector<double>>tmpMat;
         istringstream iss (line);
-        iss >> matType >> varName;
-        if (!ParseMat(iss, matType, tmpMat)) {
-            cout << c_saveFile << " is broken, load impossible";
+        iss  >> varName >> matType;
+        shared_ptr<CMatrix> resMat;
+        if (!ParseMat(iss, matType, tmpMat,resMat)) {
+            cout << c_saveFile << " is broken, load impossible"<< endl;
             return;
         }
-        AddToTmpVariables(tmpVariables, varName, tmpMat);
+        AddToTmpVariables(tmpVariables, varName,resMat);
     }
     MergeVariables(tmpVariables);
+    ifs.close();
 }
 
-bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType, std::vector<std::vector<double>> & tmpMat) {
-    if (matType != "D" && matType != "S")
+bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType, std::vector<std::vector<double>> & tmpMat, shared_ptr<CMatrix>& resMat) {
+    char parFirst,parLast;
+    iss >> parFirst;
+    if (parFirst != '{')
+        return false;
+    if (matType == "D") {
+        if (!ParseDMat(iss, tmpMat,resMat))
+            return false;
+    }
+    else if (matType == "S" ){
+            if (!ParseSMat(iss, tmpMat,resMat))
+                return false;
+    }
+    else
+        return false;
+    iss >> parLast;
+    return parLast =='}' && EndCheck(iss);
+
+
+}
+
+bool CHandler::EndCheck( std::istringstream & iss) {
+    char c;
+    iss >> c;
+    return iss.eof();
+}
+
+bool CHandler::ParseDMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat,shared_ptr<CMatrix>& resMat) {
+    char firstPar, separator = ',';
+    iss >> firstPar;
+    if (firstPar != '(' ) {
+        return false;
+    }
+    while (iss.good() && separator == ',' && ReadRow(iss, tmpMat)  ) {
+
+        iss >> separator;
+    }
+    resMat = make_shared<CDenseMat>(tmpMat);
+    return separator == ')';
+}
+
+bool CHandler::ReadRow(istringstream& iss, vector<vector<double>> & tmpMat) {
+    char firstPar = '\0', separator = ',';
+    double currentNumber;
+    vector<double> currentRow;
+
+    iss >> firstPar;
+    if (firstPar != '(')
+        return false;
+    while (iss.good() && separator == ',') {
+        iss >> currentNumber >> separator;
+        currentRow.emplace_back(currentNumber);
+    }
+    tmpMat.emplace_back(currentRow);
+    if (separator != ')' || !iss.good() || currentRow.empty() || currentRow.size() != tmpMat[0].size())
+        return false;
+    return true;
+}
+
+bool CHandler::ParseSMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat,shared_ptr<CMatrix>& resMat) {
+    char firstPar,secondPar,thirdPar, separator;
+    int rowDim, colDim;
+    iss >> firstPar >> rowDim >> separator >> colDim >> secondPar >> thirdPar;
+    if (firstPar != '(' || rowDim <=0 || separator != ',' || colDim <= 0 || secondPar != ')' || thirdPar != '(')
         return false;
 
-    iss >> lParFirst;
-    if (ParseDMat(iss, tmpMat))
+    size_t rowDimS= rowDim,colDimS=colDim;
+    separator = ',';
+    PrepareTmpMat(rowDimS,colDimS,tmpMat);
+    while (iss.good() && separator == ',' && ReadElement(iss, tmpMat)  ) {
 
+        iss >> separator;
+    }
+    resMat = make_shared<CSparseMat>(tmpMat);
+    return separator == ')';
+}
 
+bool CHandler::ReadElement(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat) {
+    char firstPar='\0', secondPar='\0', separator='\0';
+    size_t lCoord=0, rCoord=0;
+    double value;
+    iss >> firstPar >> lCoord >> separator >> rCoord >> secondPar >> value;
+    if (iss.fail() ||firstPar != '(' || secondPar != ')' || separator != ',' || lCoord >= tmpMat.size() || rCoord >= tmpMat[0].size()) {
+        cout << "problem 3" <<endl;
+        return false;
+    }
+    tmpMat[lCoord][rCoord] = value;
+    return true;
+}
+
+void CHandler::PrepareTmpMat(size_t rowDim, size_t colDim, std::vector<std::vector<double>> &tmpMat) {
+    tmpMat.resize(rowDim);
+    for (size_t iRow = 0; iRow < rowDim; iRow++)
+        tmpMat[iRow].resize(colDim);
+}
+
+void CHandler::AddToTmpVariables(map<string,shared_ptr<CMatrix>> &tmpVariables, std::string &varName,
+                                 std::shared_ptr<CMatrix>&resMat) {
+    auto it = tmpVariables.find(varName);
+    if (it != tmpVariables.end())
+        tmpVariables.erase(varName);
+    tmpVariables.emplace(varName, resMat);
+}
+
+void CHandler::MergeVariables(std::map<std::string, std::shared_ptr<CMatrix>>& loadedVarialbes) {
+    for(const auto & element : loadedVarialbes)
+    {
+        auto it = m_variables.find(element.first);
+        if (it != m_variables.end())
+            m_variables.erase(it);
+        m_variables.emplace(element);
+    }
 }
