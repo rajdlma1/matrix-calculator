@@ -17,8 +17,6 @@
 #pragma once
 
 class CExpression {
-    size_t m_lColumn;
-    size_t m_lRow;
     size_t m_rColumn;
     size_t m_rRow;
     size_t m_rFirstCoord;
@@ -49,6 +47,7 @@ class CExpression {
     static const  std::map<EOperation,std::string> c_operations;
 
 public:
+    std::string m_exprFailInfo;
 
     double m_multiplicationAlpha;                       // in Case of multiplication read in ParseExpression
     double m_resultNumber;                              // result field for operations with double as return value
@@ -61,7 +60,7 @@ public:
     bool m_assign;                                      // symptom of newVariable was created
     std::string m_leftSideVarName;
 
-    CExpression(): m_lColumn(0), m_lRow(0), m_rColumn(0),m_rRow(0),m_rSecondCoord(0), m_rFirstCoord(0), m_resultNumber(0), m_resultMat(
+    CExpression(): m_rColumn(0),m_rRow(0),m_rSecondCoord(0), m_rFirstCoord(0), m_resultNumber(0), m_resultMat(
             nullptr),m_assign(false), m_multiplicationAlpha(0), m_operation(EOperation::UNKNOWN){}
 
     bool ParseExpression ( std::string & line); // checks if the expression is an assigment of a new variable

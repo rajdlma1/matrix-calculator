@@ -14,12 +14,6 @@ private:
 public:
     CApplication ();
 
-    CApplication (const CApplication &) = delete;
-
-    CApplication & operator = (const CApplication &) = delete;
-
-    ~CApplication() = default;
-
     int Run();
 
 };

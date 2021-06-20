@@ -14,4 +14,3 @@ int CApplication::Run() {
     }
     return 0;
 }
-

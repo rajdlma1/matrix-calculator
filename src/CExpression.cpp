@@ -9,9 +9,10 @@
 using namespace std;
 
 const map<EOperation, string> CExpression::c_operations = {{EOperation::ADD, " + "}, {EOperation::SUB, " - "}, {EOperation::MULTIMAT, " x "}
-                                            ,{EOperation::MULTIALPHA, " * "}, {EOperation::TRANS, " tra "}, {EOperation::INVER, " inv "}
-                                            ,{EOperation::DETERMINANT, " det "}, {EOperation::RANK, " ran "}, {EOperation::GEM, " gem "}
-                                            ,{EOperation::MERGE, " mer "}, {EOperation::SPLIT, " spl "}};
+                                            ,{EOperation::MULTIALPHA, " * "}, {EOperation::TRANS, "tra "}, {EOperation::INVER, "inv "}
+                                            ,{EOperation::DETERMINANT, "det "}, {EOperation::RANK, "ran "}, {EOperation::GEM, "gem "}
+                                            ,{EOperation::MERGE, "mer "}, {EOperation::SPLIT, "spl "}};
+
 
 bool CExpression::Solve() {
     switch (m_operation) {
@@ -42,8 +43,6 @@ bool CExpression::Solve() {
             return true;
         case EOperation ::UNKNOWN:
             return false;
-        // other operations like addition, subtraction, merging, matrixMultiplication
-        // will use static class of CCalculator and it's methods.
         default:
             return false; // insoluble case return false;
     }
@@ -58,13 +57,14 @@ bool CExpression::ParseExpression(std::string & line) {
         m_assign = true;
         if (!ParseLeftSide (line.substr(0, posAssign)))
         {
-            // problem with parsing coordinates
             // or no Variable name on the LeftSide of Assignment
+            m_exprFailInfo +="No Variable on the LeftSide or your variable name is longer than one word\n"s;
             return false;
         }
         if (!ParseRightSide(line.substr(posAssign + 1)))
         {
             // failed to parse expression that might be assigned
+            m_exprFailInfo +="Bad Syntax of operation or bad count of given operands or bad type of operands\n"s;
             return false;
         }
         return true;
@@ -73,21 +73,15 @@ bool CExpression::ParseExpression(std::string & line) {
 
     if (ParseRightSide(line)){
         return true;
-        // failed parse expression that might be calculated and viewed
     }
-
+    // failed parse expression that might be calculated and viewed
+    m_exprFailInfo +="Bad Syntax of operation or bad count of given operands or bad type of operands\n"s;
     return false;
 }
 
 bool CExpression::ParseLeftSide(const std::string &leftSide) {
-    size_t posOfFirstSquarePar = leftSide.find_first_of('[');
-
     istringstream iss (leftSide);
     iss >> m_leftSideVarName;
-    //todo variable name same as command should be a problem ?
-    if (posOfFirstSquarePar != string::npos){
-        ParseDimensions(iss, m_lRow, m_lColumn);
-    }
     return EndCheck(iss);
 }
 
@@ -208,7 +202,7 @@ bool CExpression::CheckAlphaMultiOperation(istringstream &iss) {
     }
     else
         return false;
-
+    return true;
 }
 
 

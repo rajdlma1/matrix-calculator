@@ -5,7 +5,7 @@
 
 #include <memory>
 #include <vector>
-
+#include <iostream>
 
 class CMatrix {
 
@@ -25,24 +25,7 @@ public:
     virtual std::vector<double> getICol( const size_t& t)const =0;
     size_t getRowCount()const {return m_rows;}
     size_t getColCount()const {return m_cols;}
-
-    /*virtual std::shared_ptr<CMatrix> Tra () = 0;
-
-    virtual std::shared_ptr<CMatrix> Cut () = 0;
-
-    virtual std::shared_ptr<CMatrix> Inv () = 0;
-
-    virtual std::size_t Rank () = 0;
-
-    virtual std::shared_ptr<CMatrix> Gem () = 0;
-
-    virtual std::shared_ptr<CMatrix> Mul (double) = 0;
-
-    virtual std::ostream& Print (std::ostream&) const = 0;
-
-    friend std::ostream& operator << (std::ostream& os, const CMatrix& x){
-        x.Print(os);return os;
-    }*/
+    virtual std::ostream& Print(std::ostream&)const = 0;
 
 };
 

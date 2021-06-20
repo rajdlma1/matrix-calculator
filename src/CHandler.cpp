@@ -11,6 +11,7 @@ using namespace std;
 
 
 bool CHandler::Handle() {
+    cout << "For more information use command \"info\".\nEnter an expression or a command."<< endl;
     m_loader.GetLine();
     m_loader.ParseCommand();
 
@@ -36,22 +37,28 @@ bool CHandler::Handle() {
             if( !expression.ParseExpression( m_loader.m_line )) // m_line is possible to parse
             {
                 //invalid Operation or invalid input was given
-                /// msg "Invalid or non-existing function or operation typed, wrong cnt of parameters or bad syntax of expression"
+                // msg "Invalid or non-existing function or operation typed, wrong cnt of parameters or bad syntax of expression"
+                expression.m_exprFailInfo += "Invalid Expression: cannot be parsed"s;
+                cout << expression.m_exprFailInfo<< endl;;
                 return true;
             }
 
             if (!OperandsStringsParsedToMatrices(expression)) {
-                /// msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
+                // msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
+                expression.m_exprFailInfo += "Invalid or non-existing name of variable typed or non-parseble matrix's syntax used in expression.\nInvalid Expression: operand can not be substituted."s;
+                cout << expression.m_exprFailInfo<< endl;;
                 return true;
             }
             if (!expression.Solve())
             {
                 //something Went wrong with solving of expression
                 /// msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
+                expression.m_exprFailInfo += "Invalid mathematical expression, problem with dimensions or undefined expression.\nInvalid Expression: expression can not be solved."s;
+                cout << expression.m_exprFailInfo << endl;
                 return true;
             }
 
-            m_log.emplace_back(expression.GetResultMat());
+            m_log.emplace_back(m_loader.m_line);
 
             if (expression.m_assign)
             {
@@ -59,9 +66,11 @@ bool CHandler::Handle() {
                 if (it != m_variables.end())
                     m_variables.erase(it);
                 m_variables[expression.m_leftSideVarName] = expression.GetResultMat();
+                cout << expression.m_leftSideVarName << " ";
             }
-
-//todo            Print(expression.GetResultMat());
+            cout << "= ";
+            expression.m_resultMat->Print(cout);
+            cout << endl;
             return true;
     }
 }
@@ -95,8 +104,29 @@ bool CHandler::OperandsStringsParsedToMatrices(CExpression& expr) {
         matPtr = make_shared<CSparseMat>(numbers);
     return true;
 }
-//todo better info message
- const string CHandler::c_info = {"HelloWorld\n LetsGetStartedWithInfo."};
+const string CHandler::c_info = {"Commands:\n "
+                                 "\"exit\"\n"
+                                 "\"save\"\n"
+                                 "\"load\"\n"
+                                 "\"variables\"\n"
+                                 "\"history\"\n"
+                                 "\n"
+                                 "Operations:\n"
+                                 "[identifier] = [identifier / matrix] + [identifier / matrix]\n"
+                                 "[identifier] = [identifier / matrix] x [identifier / matrix]\n"
+                                 "[identifier] = [identifier / matrix] - [identifier / matrix]\n"
+                                 "[identifier] = [alpha] * [matrix]\n"
+                                 "Binary functions:\n"
+                                 "[identifier] = mer [identifier / matrix] [identifier / matrix]\n"
+                                 "Unary functions:\n"
+                                 "[identifier] = gem [identifier / matrix]\n"
+                                 "[identifier] = tra [identifier / matrix]\n"
+                                 "[identifier] = inv [identifier / matrix]\n"
+                                 "[identifier] = spl [identifier / matrix] (RowDimension,ColDimension) [RowIndex,ColIndex]\n"
+                                 "Unary functions: whitout \"=\"\n"
+                                 "ran [identifier / matrix]\n"
+                                 "det [identifier / matrix]\n"
+};
 
 void CHandler::Info() {
     cout << c_info << endl;

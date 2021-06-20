@@ -248,6 +248,3 @@ bool CCalculator::isNullVec(const std::vector<double> &vec) {
     }
     return true;
 }
-
-
-

@@ -27,3 +27,17 @@ std::vector<double> CDenseMat::getICol(const size_t &iCol) const {
         ret.push_back(row[iCol]);
     return ret;
 }
+
+std::ostream &CDenseMat::Print(std::ostream &os) const {
+    os << "(";
+    for (size_t iRow = 0; iRow < m_rows; iRow++) {
+        os << "(";
+        for (size_t iCol = 0; iCol < m_cols; iCol++) {
+            if (iCol != 0)
+                os << ", " << getIRowJColValue(iRow, iCol);
+        }
+        os << ")";
+    }
+    os << ")";
+    return os;
+}
