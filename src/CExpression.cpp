@@ -90,7 +90,7 @@ bool CExpression::ParseLeftSide(const std::string &leftSide) {
 }
 
 bool CExpression::ParseRightSide(const std::string &rightSide) {
-    if (ParseOperation(rightSide) && ParseOperands(istringstream(rightSide)))
+    if (ParseOperation(rightSide) && ParseOperands(rightSide))
         return true;
     else if (m_assign && CheckAssignOperation(istringstream(rightSide)))
         return true;
@@ -197,9 +197,9 @@ bool CExpression::CheckAlphaMultiOperation(istringstream &iss) {
     if (operation != RemoveSpaces(c_operations.at(m_operation)))
         return false;
 
-    if (ParseAlpha(istringstream(firstOperand))) {
+    if (ParseAlpha(firstOperand)) {
         m_operandsString.emplace_back(secondOperand);
-    } else if (ParseAlpha(istringstream(secondOperand))) {
+    } else if (ParseAlpha(secondOperand)) {
         m_operandsString.emplace_back(firstOperand);
     } else
         return false;
@@ -225,8 +225,8 @@ bool CExpression::CheckAssignOperation(std::istringstream &&iss) {
     return EndCheck(iss);
 }
 
-bool CExpression::ParseOperands(std::istringstream &&iss) {
-
+bool CExpression::ParseOperands(const string & line) {
+    std::istringstream iss (line);
     if (m_operation == EOperation::ADD || m_operation == EOperation::MULTIMAT
         || m_operation == EOperation::SUB)
         return CheckBinaryOperation(iss);
@@ -244,7 +244,7 @@ bool CExpression::ParseOperands(std::istringstream &&iss) {
         return false;
 }
 
-bool CExpression::ReadRow(istringstream &iss, vector<vector<double>> &numbers, size_t &nNotNull) {
+bool CExpression::ReadRow(istringstream &iss, vector<vector<double>> &tmpMat, size_t &nNotNull) {
     char firstPar = '\0', separator = ',';
     double currentNumber;
     vector<double> currentRow;
@@ -258,9 +258,9 @@ bool CExpression::ReadRow(istringstream &iss, vector<vector<double>> &numbers, s
             nNotNull++;
         currentRow.emplace_back(currentNumber);
     }
-    numbers.emplace_back(currentRow);
+    tmpMat.emplace_back(currentRow);
 
-    if (separator != ')' || !iss.good() || currentRow.empty() || currentRow.size() != numbers[0].size())
+    if (separator != ')' || !iss.good() || currentRow.empty() || currentRow.size() != tmpMat[0].size())
         return false;
     return true;
 }
@@ -281,7 +281,8 @@ void CExpression::Assign() {
     m_resultMat = m_operands[0];
 }
 
-bool CExpression::ParseAlpha(std::istringstream &&iss) {
+bool CExpression::ParseAlpha(const string &line) {
+    std::istringstream iss (line);
     iss >> m_multiplicationAlpha;
     if (iss.fail())
         return false;

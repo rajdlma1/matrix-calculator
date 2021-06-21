@@ -50,18 +50,20 @@ bool CHandler::Handle() {
                 return true;
             }
 
+            if (expression.m_operation == EOperation::RANK || expression.m_operation == EOperation::DETERMINANT) {
+                cout << "= " << expression.m_resultNumber << endl << endl;
+                return true;
+            }
+
             if (expression.m_assign) {
                 auto it = m_variables.find(expression.m_leftSideVarName);
                 if (it != m_variables.end())
                     m_variables.erase(it);
-                m_variables[expression.m_leftSideVarName] = expression.GetResultMat();
+                m_variables[expression.m_leftSideVarName] = expression.m_resultMat;
                 cout << expression.m_leftSideVarName << " ";
             }
             cout << "= ";
-            if (expression.m_operation == EOperation::RANK || expression.m_operation == EOperation::DETERMINANT)
-                cout << expression.m_resultNumber;
-            else
-                expression.m_resultMat->Print(cout);
+            expression.m_resultMat->Print(cout);
             cout << endl << endl;
             return true;
     }
