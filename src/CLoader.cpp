@@ -2,9 +2,6 @@
  * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
 */
 
-#include <iostream>
-#include <algorithm>
-#include <sstream>
 #include "CLoader.h"
 
 using namespace std;

@@ -1,13 +1,7 @@
 /**
  * @author Martin Rajdl <rajdlma1@fit.cvut.cz>
 */
-
-#include <iostream>
-#include <fstream>
 #include "CHandler.h"
-#include "CDenseMat.h"
-#include "CSparseMat.h"
-
 using namespace std;
 
 
@@ -51,7 +45,6 @@ bool CHandler::Handle() {
             if (!expression.Solve())
             {
                 //something Went wrong with solving of expression
-                /// msg "Invalid or non-existing name of variable typed, non-parseble matrix's syntax"
                 expression.m_exprFailInfo += "Invalid mathematical expression, problem with dimensions or undefined expression.\nInvalid Expression: expression can not be solved."s;
                 cout << expression.m_exprFailInfo << endl;
                 return true;

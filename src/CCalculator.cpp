@@ -234,7 +234,7 @@ double CCalculator::GetRank(const std::shared_ptr<CMatrix> &mat) {
     double rank = 0;
     for (size_t iRow = 0; iRow < mat->getRowCount(); iRow++)
     {
-        if ( isNullVec(mat->getIRow(iRow)))
+        if ( !isNullVec(mat->getIRow(iRow)))
             rank++;
     }
     return rank;

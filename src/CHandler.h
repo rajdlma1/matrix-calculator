@@ -7,11 +7,15 @@
 #include <map>
 #include <vector>
 #include <memory>
+#include <fstream>
 #include <string>
+#include <iostream>
 #include "CLoader.h"
-#include "CMatrix.h"
 #include "ECommand.h"
 #include "CExpression.h"
+#include "CMatrix.h"
+#include "CDenseMat.h"
+#include "CSparseMat.h"
 
 
 class CHandler {
