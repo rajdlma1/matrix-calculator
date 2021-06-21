@@ -81,8 +81,8 @@ bool CCalculator::Merge(const std::shared_ptr<CMatrix> &lMat, const std::shared_
     return true;
 }
 
-bool CCalculator::Cut(const std::shared_ptr<CMatrix> &lMat, const size_t &lCoord, const size_t &rCoord,
-                      const size_t &rowDimension, const size_t &colDimension, std::shared_ptr<CMatrix> &resMat) {
+bool CCalculator::Split(const std::shared_ptr<CMatrix> &lMat, const size_t &lCoord, const size_t &rCoord,
+                        const size_t &rowDimension, const size_t &colDimension, std::shared_ptr<CMatrix> &resMat) {
     size_t rowIdx = PosToIdx(lCoord), colIdx = PosToIdx(rCoord);
     if (!CheckDimension(rowIdx, rowDimension, lMat->GetRowCount()) ||
         !CheckDimension(colIdx, colDimension, lMat->GetColCount()))
@@ -137,7 +137,7 @@ bool CCalculator::Invert(const std::shared_ptr<CMatrix> &lMat, std::shared_ptr<C
     CCalculator::Gem(extendedMat, extendedGemedMat, det);
     if (det == 0)
         return false;
-    CCalculator::Cut(extendedGemedMat, 1, lMat->GetRowCount() + 1, lMat->GetRowCount(), lMat->GetRowCount(), resMat);
+    CCalculator::Split(extendedGemedMat, 1, lMat->GetRowCount() + 1, lMat->GetRowCount(), lMat->GetRowCount(), resMat);
     return true;
 }
 

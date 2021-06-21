@@ -134,35 +134,143 @@ public:
     /**
      * Merges two CMatrices.
      *
-     * @param[in] lMat Pointer pointing to matrix.
+     * @param[in] lMat Pointer to left operand matrix.
      *
-     * @param[in] rMat Pointer pointing to matrix.
+     * @param[in] rMat Pointer to right operand matrix.
      *
-     * @param[out] resMat Pointer pointing to matrix.
+     * @param[out] resMat Pointer to result matrix.
      *
-     * @return Value of Matrix's rank.
+     * @return Calculation without problems TRUE, otherwise False.
     */
     static bool Merge(const std::shared_ptr<CMatrix> &lMat, const std::shared_ptr<CMatrix> &rMat, std::shared_ptr<CMatrix> &resMat);
 
-    static bool Cut(const std::shared_ptr<CMatrix> &, const size_t &, const size_t &, const size_t &, const size_t &,
-                    std::shared_ptr<CMatrix> &);
+    /**
+     * Make matrix of entered dimensions and with defined first element (first means element in left upper corner)
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[in] lCoord First Coordination of first element.
+     *
+     * @param[in] rCoord Second Coordination of first element.
+     *
+     * @param[in] colDimension Column's dimension of new matrix.
+     *
+     * @param[in] rowDimension Row's dimension of new matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Split(const std::shared_ptr<CMatrix> &mat, const size_t &lCoord, const size_t &rCoord, const size_t &rowDimension, const size_t &colDimension,
+                      std::shared_ptr<CMatrix> &resMat);
 
-    static bool Transpose(const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &);
+    /**
+     * Transpose Matrix.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Transpose(const std::shared_ptr<CMatrix> &mat, std::shared_ptr<CMatrix> &resMat);
 
-    static bool Invert(const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &);
+    /**
+     * Invert Matrix.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Invert(const std::shared_ptr<CMatrix> &mat, std::shared_ptr<CMatrix> &resMat);
 
-    static bool Gem(const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &, double &detResult);
+    /**
+     * GEM Matrix.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @param[out] detResult  Number determinant of matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Gem(const std::shared_ptr<CMatrix> &mat, std::shared_ptr<CMatrix> &resMat, double &detResult);
 
-    static bool Det(const std::shared_ptr<CMatrix> &, double &);
+    /**
+     * Calculation Matrix's Determinant.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[out] det Number determinant of matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Det(const std::shared_ptr<CMatrix> &mat, double &det);
 
-    static bool Rank(const std::shared_ptr<CMatrix> &, double &);
+    /**
+     * Calculation Matrix's Rank.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[out] rank Number rank of matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Rank(const std::shared_ptr<CMatrix> &mat, double &rank);
 
-    static bool AlphaMultiplication(const std::shared_ptr<CMatrix> &, const double &, std::shared_ptr<CMatrix> &);
 
-    static bool
-    MatMultiplication(const std::shared_ptr<CMatrix> &, const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &);
+    /**
+     * Multiplication of matrix and alpha number.
+     *
+     * @param[in] mat Pointer to operand matrix.
+     *
+     * @param[in] alpha Number that multiplies matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool AlphaMultiplication(const std::shared_ptr<CMatrix> &mat, const double &alpha, std::shared_ptr<CMatrix> &resMat);
 
-    static bool Add(const std::shared_ptr<CMatrix> &, const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &);
+    /**
+     * Multiplication of Matrices.
+     *
+     * @param[in] lMat Pointer to left operand matrix.
+     *
+     * @param[in] rMat Pointer to right operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool MatMultiplication(const std::shared_ptr<CMatrix> &lMat, const std::shared_ptr<CMatrix> &rMat, std::shared_ptr<CMatrix> &resMat);
 
-    static bool Sub(const std::shared_ptr<CMatrix> &, const std::shared_ptr<CMatrix> &, std::shared_ptr<CMatrix> &);
+    /**
+     * Addition of Matrices.
+     *
+     * @param[in] lMat Pointer to left operand matrix.
+     *
+     * @param[in] rMat Pointer to right operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Add(const std::shared_ptr<CMatrix> &lMat, const std::shared_ptr<CMatrix> &rMat, std::shared_ptr<CMatrix> &resMat);
+
+    /**
+     * Subtraction of Matrices.
+     *
+     * @param[in] lMat Pointer to left operand matrix.
+     *
+     * @param[in] rMat Pointer to right operand matrix.
+     *
+     * @param[out] resMat Pointer to result matrix.
+     *
+     * @return Calculation without problems TRUE, otherwise False.
+    */
+    static bool Sub(const std::shared_ptr<CMatrix> &lMat, const std::shared_ptr<CMatrix> &rMat, std::shared_ptr<CMatrix> &resMat);
 };

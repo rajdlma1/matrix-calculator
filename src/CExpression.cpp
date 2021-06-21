@@ -34,7 +34,7 @@ bool CExpression::Solve() {
         case EOperation::MULTIMAT:
             return CCalculator::MatMultiplication(m_operands[0], m_operands[1], m_resultMat);
         case EOperation::SPLIT:
-            return CCalculator::Cut(m_operands[0], m_rFirstCoord, m_rSecondCoord, m_rRow, m_rColumn, m_resultMat);
+            return CCalculator::Split(m_operands[0], m_rFirstCoord, m_rSecondCoord, m_rRow, m_rColumn, m_resultMat);
         case EOperation::MERGE:
             return CCalculator::Merge(m_operands[0], m_operands[1], m_resultMat);
         case EOperation::RANK:
