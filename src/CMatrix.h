@@ -8,6 +8,9 @@
 #include <iostream>
 #include <fstream>
 
+/**
+ * This class represents matrix.
+ */
 class CMatrix {
 
 protected:

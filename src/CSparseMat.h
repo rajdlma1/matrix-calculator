@@ -8,7 +8,7 @@
 #include "CMatrix.h"
 
 /**
- * This class represents sparse matrices.
+ * This class represents sparse matrix.
  */
 class CSparseMat : public CMatrix {
 private:

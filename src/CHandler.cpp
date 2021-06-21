@@ -166,11 +166,10 @@ void CHandler::Load() {
     map<string, shared_ptr<CMatrix>> tmpVariables;
     string line, varName, matType;
     while (getline(ifs, line, '\n')) {
-        vector<vector<double>> tmpMat;
         istringstream iss(line);
         iss >> varName >> matType;
         shared_ptr<CMatrix> resMat;
-        if (!ParseMat(iss, matType, tmpMat, resMat)) {
+        if (!ParseMat(iss, matType, resMat)) {
             cout << c_saveFile << " is broken, load impossible" << endl << endl;
             return;
         }
@@ -182,17 +181,17 @@ void CHandler::Load() {
     cout << "Loaded!" << endl << endl;
 }
 
-bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType, std::vector<std::vector<double>> &tmpMat,
+bool CHandler::ParseMat(std::istringstream &iss, const std::string &matType,
                         shared_ptr<CMatrix> &resMat) {
     char parFirst, parLast;
     iss >> parFirst;
     if (parFirst != '{')
         return false;
     if (matType == "D") {
-        if (!ParseDMat(iss, tmpMat, resMat))
+        if (!ParseDMat(iss,resMat))
             return false;
     } else if (matType == "S") {
-        if (!ParseSMat(iss, tmpMat, resMat))
+        if (!ParseSMat(iss, resMat))
             return false;
     } else
         return false;
@@ -209,7 +208,8 @@ bool CHandler::EndCheck(std::istringstream &iss) {
 }
 
 bool
-CHandler::ParseDMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat, shared_ptr<CMatrix> &resMat) {
+CHandler::ParseDMat(std::istringstream &iss, shared_ptr<CMatrix> &resMat) {
+    vector<vector<double>> tmpMat;
     char firstPar, separator = ',';
     iss >> firstPar;
     if (firstPar != '(') {
@@ -242,7 +242,8 @@ bool CHandler::ReadRow(istringstream &iss, vector<vector<double>> &tmpMat) {
 }
 
 bool
-CHandler::ParseSMat(std::istringstream &iss, std::vector<std::vector<double>> &tmpMat, shared_ptr<CMatrix> &resMat) {
+CHandler::ParseSMat(std::istringstream &iss, shared_ptr<CMatrix> &resMat) {
+    vector<vector<double>> tmpMat;
     char firstPar, secondPar, thirdPar, separator;
     int rowDim, colDim;
     iss >> firstPar >> rowDim >> separator >> colDim >> secondPar >> thirdPar;
@@ -274,7 +275,7 @@ bool CHandler::ReadElement(std::istringstream &iss, std::vector<std::vector<doub
     return true;
 }
 
-void CHandler::PrepareTmpMat(size_t rowDim, size_t colDim, std::vector<std::vector<double>> &tmpMat) {
+void CHandler::PrepareTmpMat(const size_t& rowDim, const size_t& colDim, std::vector<std::vector<double>> &tmpMat) {
     tmpMat.resize(rowDim);
     for (size_t iRow = 0; iRow < rowDim; iRow++)
         tmpMat[iRow].resize(colDim);

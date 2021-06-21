@@ -10,22 +10,56 @@
 #include <sstream>
 #include "ECommand.h"
 
+/**
+ * This class loads line from user and Parse commands.
+ */
 class CLoader {
 private:
-    bool EndCheck(std::istringstream &);
+    /**
+    * Check if iStringStream is in the end.
+    *
+    * @param iss Checked iStringStream.
+    *
+    * @return True if iss is in the end otherwise false
+    */
+    bool EndCheck(std::istringstream &iss);
 
-    bool ReadNameOfVar(std::istringstream &);
+    /**
+     * Read name of variable after command VIEW.
+     *
+     * @param iss IStringStream.
+     *
+     * @return Checks rightness of command pattern.
+     */
+    bool ReadNameOfVar(std::istringstream &iss);
 
 public:
-    std::string m_line;  // get set in GetLine
+    /**
+    * Loaded line from user
+    */
+    std::string m_line;
+
+    /**
+    * Command type parsed from line
+    */
     ECommand m_command; // get set in ParseLine
+
+    /**
+    * Variable name read with View command
+    */
     std::string m_varName; // name of Variable that is used with WIEW command
 
     CLoader() = default;
 
-    void GetLine();     // read line from user
+    /**
+    * Gets line from user
+    */
+    void GetLine();
 
-    void ParseCommand();   // try to parse m_line into the command
+    /**
+    * Try Parse command if no match, let this line parse as expression.
+    */
+    void ParseCommand();
 };
 
 

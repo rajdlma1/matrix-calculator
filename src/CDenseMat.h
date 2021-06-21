@@ -8,7 +8,7 @@
 #include <vector>
 
 /**
- * This class represents Dense matrices.
+ * This class represents Dense matrix.
  */
 class CDenseMat : public CMatrix {
 private:
