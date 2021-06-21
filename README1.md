@@ -1,3 +1,5 @@
+@mainpage README
+
 Maticová kalkulačka
 Autor: Martin Rajdl
 
@@ -64,30 +66,39 @@ popis jednotlivých operací
         [variable/matrix] - [variable/matrix]
         
     násobení matice číslem:
+    
         [variable/matrix] * [alpha]
 
     maticové násobení:    
+    
         [variable/matrix] x [variable/matrix]
 
-    Gaussova eliminační metoda:    
+    Gaussova eliminační metoda:   
+     
         gem [variable/matrix]
         
     výpčet hodnosti matice:
+    
         ran [variable/matrix]
         
-    výpočet determinantu matice:    
+    výpočet determinantu matice:  
+      
         det [variable/matrix]
 
-    výpočet transponované matice:    
+    výpočet transponované matice:   
+     
         tra [variable/matrix]
         
-    výpočet inverzní matice:  
+    výpočet inverzní matice: 
+     
         inv [variable/matrix]
         
-    výběr matice o              [i] řádcích a [i] sloupcích            [i]     [i]     pozice levého horního prvku nové matice v původní matici 
+    výběr matice o              [i] řádcích a [i] sloupcích            [i]     [i]     pozice levého horního prvku nové matice v původní matici:
+     
         spl [variable/matrix]   ( RowDimension, ColDimension )    [ RowIndex,ColIndex ]
 
-    spojení dvou matic (o stejném počtu řádků)  
+    spojení dvou matic (o stejném počtu řádků):
+    
         mer [variable/matrix] [variable/matrix]
         
 Co se týče ukladání a načítání tak je možné vždy načíst pouze poslední uložení a vždy uložení přepíše uložení předchozí.

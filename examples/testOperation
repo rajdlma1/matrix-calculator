@@ -1,0 +1,81 @@
+a = ((1,2),(3,1)) + ((1,2),(3,1))
+b = ((1,2),(2,1),(4,5))
+
+k = ((1,2),(2,1),(4,5))
+
+c = a x b	//bad dimensions
+c = b x a	//correct
+
+d = ((1,0),(0,1),(0,0)) //spaces
+e=((1,0),(0,1))		//no spaces,
+
+
+f=d x e
+f= d x e
+f = d x e
+
+g = mer f ((1,2),(3,4),(5,6))
+h = mer ((1,2),(3,4),(5,6)) f
+ch = mer d f
+
+cuttedError = spl a (1,3) [1,1]
+
+cuttedA = spl a (1,2) [1,1]
+cuttedB = spl a (2,1) [1,1]
+
+e3 = ((1,0,0),(0,1,0),(0,0,1))
+ie3 = inv e3
+
+
+g = ((1,2,3),(3,4,5),(8,6,9))
+ig = inv g
+
+tranA = tra a
+
+tranG = tra g
+
+
+nullatedA = a - a
+
+subbed = b - d
+
+multiA = a * 14
+
+g = ((1,2,3),(3,4,5),(8,6,9))
+
+
+ddd = ((1,2,3,4),(3,4,5,6),(4,5,7,9))
+gDDD = gem ddd
+
+dddd = ((1,2,3,4),(3,4,5,6),(4,5,7,9))
+gDDDD = gem dddd
+
+
+
+a = spl ((1,2),(3,4)) (1,2) [1,1]
+a = spl ((1,2),(3,4)) (2,1) [1,2]
+
+
+eq = ((1,2,3),(4,5,6)
+g = ((1,2,3),(3,4,5),(8,6,9))
+det g
+ran g
+ig = inv g
+e = g x ig
+view
+igpg = ig + g
+igmg = mer ig g
+
+
+
+
+a = ((1,0,0,0,0,0,0,0,0,0),(0,1,0,0,0,0,0,0,0,0))
+b = ((1,2,3),(3,4,5),(8,6,9))
+save
+view
+
+load
+view
+
+
+

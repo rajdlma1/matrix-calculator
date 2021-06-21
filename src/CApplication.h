@@ -3,9 +3,11 @@
 */
 
 #pragma once
-
 #include "CHandler.h"
 
+/**
+ * Starts the run of application
+*/
 class CApplication {
 private:
     CHandler m_handler;
@@ -13,7 +15,11 @@ private:
 
 public:
     CApplication();
-
+/**
+* Run the application.
+*
+* @return Number value.
+*/
     int Run();
 
 };
