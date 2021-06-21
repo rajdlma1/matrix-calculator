@@ -7,11 +7,23 @@
 #include "CMatrix.h"
 #include <vector>
 
-
+/**
+ * This class represents Dense matrices.
+ */
 class CDenseMat : public CMatrix {
 private:
-    std::vector<std::vector<double>> m_matrix; // Matrix represented as 2D ARAY
+    /**
+     * Elements of a Matrix are saved in 2D array.
+     */
+    std::vector<std::vector<double>> m_matrix;
 public:
+    /**
+     * Create sparse matrix from 2D array of elements.
+     *
+     * @param[in] tmpMat a 2D array represented elements of matrix
+     *
+     * @return object CSParseMat
+     */
     explicit CDenseMat(const std::vector<std::vector<double>> &numbers);
 
     ~CDenseMat() override = default;

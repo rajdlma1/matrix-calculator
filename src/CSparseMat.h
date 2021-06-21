@@ -7,19 +7,34 @@
 #include <vector>
 #include "CMatrix.h"
 
-
-class CSparseMat: public CMatrix {
+/**
+ * This class represents sparse matrices.
+ */
+class CSparseMat : public CMatrix {
 private:
-    std::map<std::pair<size_t ,size_t>, double> m_matrix;
+    /**
+     * Elements of a Matrix are saved in map with coordinates as key.
+     */
+    std::map<std::pair<size_t, size_t>, double> m_matrix;
 public:
-    CSparseMat(const std::vector<std::vector<double>> &numbers);
+    /**
+     * Create sparse matrix from 2D array of elements.
+     *
+     * @param[in] tmpMat a 2D array represented elements of matrix
+     *
+     * @return object CSParseMat
+     */
+    CSparseMat(const std::vector<std::vector<double>> &tmpMat);
 
     ~CSparseMat() override = default;
 
+    double GetIRowJColValue(const size_t &iRow, const size_t &iCol) const override;
 
-    double GetIRowJColValue(const size_t&, const size_t&)const override ;
-    std::vector<double> GetIRow(const size_t&)const override ;
-    std::vector<double> GetICol(const size_t&)const override ;
-    std::ostream& Print (std::ostream &)const override;
-    std::fstream& Write (std::fstream&)const override;
+    std::vector<double> GetIRow(const size_t &iRow) const override;
+
+    std::vector<double> GetICol(const size_t &iCol) const override;
+
+    std::ostream &Print(std::ostream &oss) const override;
+
+    std::fstream &Write(std::fstream &iss) const override;
 };

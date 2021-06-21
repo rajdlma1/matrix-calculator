@@ -3,7 +3,9 @@
 */
 
 #pragma once
-
+/**
+ * This class is used for assessment  of current command.
+ */
 enum class ECommand {
     EXIT,
     LOAD,

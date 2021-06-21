@@ -3,6 +3,7 @@
 
 PROGRAM = rajdlma1
 SAVEFILE = savefile.dat
+DOC = doc
 
 
 CXX = g++
@@ -25,7 +26,7 @@ run: $(PROGRAM)
 	doxygen
 
 clean:
-	rm -rf $(PROGRAM) $(BUILD_DIR) $(SAVEFILE)
+	rm -rf $(PROGRAM) $(BUILD_DIR) $(SAVEFILE) $(DOC)
 
 
 $(PROGRAM): $(BUILD_DIR)/main.o $(BUILD_DIR)/CApplication.o $(BUILD_DIR)/CHandler.o $(BUILD_DIR)/CLoader.o $(BUILD_DIR)/CExpression.o $(BUILD_DIR)/CCalculator.o $(BUILD_DIR)/CDenseMat.o $(BUILD_DIR)/CSparseMat.o
