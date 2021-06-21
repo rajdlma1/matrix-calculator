@@ -12,13 +12,13 @@ void CLoader::GetLine() {
 }
 
 void CLoader::ParseCommand() {
-    istringstream iss (m_line);
+    istringstream iss(m_line);
     string command;
     iss >> command;
 
     if (command == "load" && EndCheck(iss))
         m_command = ECommand::LOAD;
-    else if (command == "save" && EndCheck(iss) )
+    else if (command == "save" && EndCheck(iss))
         m_command = ECommand::SAVE;
     else if (command == "exit" && EndCheck(iss))
         m_command = ECommand::EXIT;
@@ -31,14 +31,13 @@ void CLoader::ParseCommand() {
 }
 
 
-
-bool CLoader::EndCheck( std::istringstream & iss) {
+bool CLoader::EndCheck(std::istringstream &iss) {
     char c;
     iss >> c;
     return iss.eof();
 }
 
-bool CLoader::ReadNameOfVar(istringstream & iss) {
+bool CLoader::ReadNameOfVar(istringstream &iss) {
     iss >> m_varName;
     return EndCheck(iss);
 }

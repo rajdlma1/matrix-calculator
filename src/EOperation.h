@@ -7,7 +7,7 @@
 
 #pragma once
 
-enum class EOperation  {
+enum class EOperation {
     SUB,
     ADD,
     MULTIALPHA,

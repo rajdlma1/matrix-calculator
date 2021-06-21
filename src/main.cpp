@@ -2,6 +2,6 @@
 
 #include "CApplication.h"
 
-int main(){
+int main() {
     CApplication{}.Run();
 }

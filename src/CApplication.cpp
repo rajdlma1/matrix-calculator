@@ -5,11 +5,11 @@
 #include "CApplication.h"
 
 CApplication::CApplication() = default;
+
 int CApplication::Run() {
 
-    while( true )
-    {
-        if(!m_handler.Handle())
+    while (true) {
+        if (!m_handler.Handle())
             break;
     }
     return 0;

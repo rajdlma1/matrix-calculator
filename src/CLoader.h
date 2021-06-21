@@ -12,8 +12,9 @@
 
 class CLoader {
 private:
-    bool EndCheck( std::istringstream &);
-    bool ReadNameOfVar( std::istringstream &);
+    bool EndCheck(std::istringstream &);
+
+    bool ReadNameOfVar(std::istringstream &);
 
 public:
     std::string m_line;  // get set in GetLine

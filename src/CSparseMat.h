@@ -17,9 +17,9 @@ public:
     ~CSparseMat() override = default;
 
 
-    virtual double getIRowJColValue(const size_t&, const size_t&)const;
-    virtual std::vector<double> getIRow(const size_t&)const ;
-    virtual std::vector<double> getICol(const size_t&)const ;
-    virtual std::ostream& Print (std::ostream &)const override;
+    double GetIRowJColValue(const size_t&, const size_t&)const override ;
+    std::vector<double> GetIRow(const size_t&)const override ;
+    std::vector<double> GetICol(const size_t&)const override ;
+    std::ostream& Print (std::ostream &)const override;
     std::fstream& Write (std::fstream&)const override;
 };

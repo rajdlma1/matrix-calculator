@@ -4,7 +4,7 @@
 
 #pragma once
 
-enum class ECommand  {
+enum class ECommand {
     EXIT,
     LOAD,
     SAVE,
@@ -12,5 +12,3 @@ enum class ECommand  {
     SOLVE,
     VIEW,
 };
-
-

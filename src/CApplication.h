@@ -12,7 +12,7 @@ private:
 
 
 public:
-    CApplication ();
+    CApplication();
 
     int Run();
 

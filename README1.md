@@ -30,40 +30,74 @@ varianta GEMu: klasická, s komentářem
 
 Aplikace  bude ovládaná pomocí příkazů jednoduchých příkazů:
 	
-	`load	načte stav kalkulačku po posledním uložení 
-	`save	uloží stav kalkulačky
-	`exit	ukončí běh programu 
-	`info 	zobrazí nápovědu ke všem příkazům a způsob, jak zadat proměnou, nebo výraz ke spočítání
+	"load"	načte stav kalkulačku po posledním uložení 
+	"save"	uloží stav kalkulačky
+	"exit"	ukončí běh programu 
+	"info" 	zobrazí nápovědu ke všem příkazům a způsob, jak zadat proměnou, nebo výraz ke spočítání
+	"view"  zobrazí všechny uložené proměnné a jejich hodnoty, nebo vypíše konkrétní hodnotu konkrétní proměnné.
 
 Aplikace bude vždy reagovat po stisknutí enteru.
 
-Pokud bude uživatel chtít zadat novou proměnou, nebo přepsat již existující:
-	x = ((1,0,1,0,1)(1,2,1,2,1)(1,1,2,1,1))
-		přičemž toto je matice se 3x5	=> 3 řádky, 5 sloupců
-	z = x + y
 
-Pokud bude uživatel chtít zadat výraz k vyhodnocení
-	((1,0,1,0,1)(1,2,1,2,1)(1,1,2,1,1)) + x =
-	 x + ((1,0,1,0,1)(1,2,1,2,1)(1,1,2,1,1)) =
-	 x + y =
-	 2 * x =
-	 2 * ((1,0,1,0,1)(1,2,1,2,1)(1,1,2,1,1))=
+Značení:
 
-Pokud bude uživatel chtít využít nějakou z funkcí 
-	např. 	výpočet determinantu pro matici A
-	det[A]=
-			výpočet inverzní matice k A a tu uložit od matice z
-	z = inv[A]
+    [matrix]            ->  reprezentuje zápis matice např. ((1,0),(1,1)) 
+    [variable]          ->  reprezentuje zápis proměnné např. a
+    [variable/matrix]   ->  reprezentuje zápis buď matice nebo proměnné
+    [operation]         ->  reprezentuje libovolnou operaci
+    [alpha]             ->  reprezentuje libovolné číslo
+    [i]                 ->  reprezentuje libovolné celé číslo
 
-Co se týče ukladání a načitání historie výrazů a proměných tak je možné vždy načíst pouze poslední uložení a uložení přepíše uložení předchozí.
+popis jednotlivých operací
+    zobrazení výsledku bez ukládání:
+    
+        [operation] [variable/matrix]
+    
+    přiřazení:
+    
+        [variable] = [variable/matrix]   
+        [variable] = [operation] [variable/matrix] (na pravé straně může být i funkce jejíž výsledkem je matice,        ale např. "detA = det A" je vyhodnocen jako chybný, chceme maticové                                                                                                        proměnné dát výsledek číslo  ) 
+         
+    maticové sčítaní:
+    
+        [variable/matrix] + [variable/matrix]
+        [variable/matrix] - [variable/matrix]
+        
+    násobení matice číslem:
+        [variable/matrix] * [alpha]
+
+    maticové násobení:    
+        [variable/matrix] x [variable/matrix]
+
+    Gaussova eliminační metoda:    
+        gem [variable/matrix]
+        
+    výpčet hodnosti matice:
+        ran [variable/matrix]
+        
+    výpočet determinantu matice:    
+        det [variable/matrix]
+
+    výpočet transponované matice:    
+        tra [variable/matrix]
+        
+    výpočet inverzní matice:  
+        inv [variable/matrix]
+        
+    výběr matice o              [i] řádcích a [i] sloupcích            [i]     [i]     pozice levého horního prvku nové matice v původní matici 
+        spl [variable/matrix]   ( RowDimension, ColDimension )    [ RowIndex,ColIndex ]
+
+    spojení dvou matic (o stejném počtu řádků)  
+        mer [variable/matrix] [variable/matrix]
+        
+Co se týče ukladání a načítání tak je možné vždy načíst pouze poslední uložení a vždy uložení přepíše uložení předchozí.
+
+V metodě ParseExpression() se výraz ze stringu bude pársovat na instance třídy CMatrix a její podtřídy, a rozhodovat se bude podle množství zaplňěných pozic v matici zdali se vytvoří CSparseMat, CDenseMat nebo CVartiableMat, která ale bude CSparseMat a nebo CDenseMat obsahovat
 
 ## Kde mám polymorfismus?
 
-Polymorfismus  využívám u třídy CMatrix, ze které dědí třídy CVariable(proměnná), CSparseMat(řídká matice) a CDenseMat(matice "hojně zaplněná"). Tyto třídy mají metody Tra(pro vypočtení transpozice), Cut(pro oříznutí matice), Inv(pro vypočtení maticové inverze), Rank (pro vypočtení hodnosti), Gem(pro vrácení matice v horním stupňovitém tvaru), Det(pro výpočet Determinantu) a Print(pro vypsání matice).
+Polymorfismus využívám u třídy CMatrix, ze které dědí třídy CSparseMat(řídká matice) a CDenseMat(hustá matice). Tyto třídy mají metody GetIRowJColValue(), GetIRow(), GetICol(), Print() a Write().
 
-Polymorfní volání bude ve třídě CExpression v metodě Solve(), kdy já nehledě na konkrétní typ CMatrix polymorfně na tomto ukazateli volat tyto metody (Tra, Cut, Inv, Rank, Gem, Det).
-Ve třídě CHandler v metodě Hanle se bude volat na ukazatelem typu CMatrix volat polymorfně Print.
+Polymorfní volání bude ve třídě Calculator ve všech výpočtových metodách, kdy metoda pracuje pouze s ukazatelem na CMatrix a volá si polymorfní tyto metody. Metoda Print() se používá při vypsání všech proměnných při příkazu View() a metoda Write() se používá při ukládání proměných do souboru. 
 
-V metodě ParseExpression() se výraz ze stringu bude pársovat na instance třídy CMatrix a její podtřídy, a rozhodovat se bude podle množství zaplňěných pozic v matici zdali se vytvoří CSparseMat, CDenseMat nebo CVartiableMat, která ale bude CSparseMat a nebo CDenseMat obsahovat 
-
-V metodě Solve() se bude vyhodnocovat výraz na úrovni ukazatele CMatrix, tudíž metoda samotná musí poznat s jakou instatncí poděděné třídy pracuje a volat si její metody.
+V metodě Solve() se bude vyhodnocovat výraz na úrovni ukazatele CMatrix, tudíž metoda samotná polymorfně volá virtuální metody CMatrix na poděděných objektech tříd CDenseMat a CSparseMat.

@@ -16,8 +16,9 @@
 #include "CMatrix.h"
 #include "CDenseMat.h"
 #include "CSparseMat.h"
-
-
+///
+///
+///
 class CHandler {
 private:
 

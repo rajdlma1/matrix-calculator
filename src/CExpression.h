@@ -21,31 +21,42 @@ class CExpression {
     size_t m_rRow;
     size_t m_rFirstCoord;
     size_t m_rSecondCoord;
-    bool CheckBinaryOperation (std::istringstream&);
-    bool CheckUnaryOperation (std::istringstream&);
-    bool CheckMergeOperation (std::istringstream&);
-    bool CheckSplitOperation (std::istringstream&);
-    bool CheckAssignOperation (std::istringstream&&);
 
-    bool ParseLeftSide (const std::string & );
-    bool ParseRightSide (const std::string & );
+    bool CheckBinaryOperation(std::istringstream &);
 
-    bool ParseDimensions(std::istringstream &, size_t& , size_t&);
-    bool ParseCoordinates (std::istringstream&, size_t&, size_t&);
+    bool CheckUnaryOperation(std::istringstream &);
 
-    bool ParseOperation (const std::string &);
-    bool IsOperation (const std::string &, EOperation);
+    bool CheckMergeOperation(std::istringstream &);
 
-    bool ParseOperands (std::istringstream &&);
+    bool CheckSplitOperation(std::istringstream &);
+
+    bool CheckAssignOperation(std::istringstream &&);
+
+    bool ParseLeftSide(const std::string &);
+
+    bool ParseRightSide(const std::string &);
+
+    bool ParseDimensions(std::istringstream &, size_t &, size_t &);
+
+    bool ParseCoordinates(std::istringstream &, size_t &, size_t &);
+
+    bool ParseOperation(const std::string &);
+
+    bool IsOperation(const std::string &, EOperation);
+
+    bool ParseOperands(std::istringstream &&);
+
     bool ParseAlpha(std::istringstream &&);
-    std::string RemoveSpaces (std::string )const ;
-    bool ReadRow (std::istringstream&, std::vector<std::vector<double>> &, size_t&);
 
-    bool EndCheck (std::istringstream &);
+    std::string RemoveSpaces(std::string) const;
+
+    bool ReadRow(std::istringstream &, std::vector<std::vector<double>> &, size_t &);
+
+    bool EndCheck(std::istringstream &);
 
     void Assign();
 
-    static const  std::map<EOperation,std::string> c_operations;
+    static const std::map<EOperation, std::string> c_operations;
 
 public:
     std::string m_exprFailInfo;
@@ -55,25 +66,26 @@ public:
     std::vector<std::shared_ptr<CMatrix>> m_operands;   // operands needed for operation is read in this vector
     std::vector<std::string> m_operandsString;
     std::shared_ptr<CMatrix> m_resultMat;               // result field for operations with
-                                                        // shared_ptr<CMatrix> as return value
+    // shared_ptr<CMatrix> as return value
 
     EOperation m_operation;                             // current Operation
     bool m_assign;                                      // symptom of newVariable was created
     std::string m_leftSideVarName;
 
-    CExpression(): m_rColumn(0),m_rRow(0), m_rFirstCoord(0),m_rSecondCoord(0),m_multiplicationAlpha(0), m_resultNumber(0), m_resultMat(
-            nullptr), m_operation(EOperation::UNKNOWN),m_assign(false){}
+    CExpression() : m_rColumn(0), m_rRow(0), m_rFirstCoord(0), m_rSecondCoord(0), m_multiplicationAlpha(0),
+                    m_resultNumber(0), m_resultMat(
+                    nullptr), m_operation(EOperation::UNKNOWN), m_assign(false) {}
 
-    bool ParseExpression ( std::string & line); // checks if the expression is an assigment of a new variable
-                                                // or reassigment of an old one
-                                                // or any of the Matrix operation
-                                                // nice to have:
-                                                // also will save this expression into history no matter about countable possibility
-    bool Solve ();
+    bool ParseExpression(std::string &line); // checks if the expression is an assigment of a new variable
+    // or reassigment of an old one
+    // or any of the Matrix operation
+    // nice to have:
+    // also will save this expression into history no matter about countable possibility
+    bool Solve();
 
-    bool ParseMatrix (const std::string &, std::vector<std::vector<double>>&, size_t&);
+    bool ParseMatrix(const std::string &, std::vector<std::vector<double>> &, size_t &);
 
-    std::shared_ptr<CMatrix> GetResultMat (){
+    std::shared_ptr<CMatrix> GetResultMat() {
         return m_resultMat;
     }
 
